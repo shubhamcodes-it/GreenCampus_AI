@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f4">
+  <title>Green Campus AI — Sustainability dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --forest: #103c2c;
+  --forest-deep: #0b2d22;
+  --forest-2: #19563e;
+  --leaf: #d5f267;
+  --leaf-dark: #a9ca36;
+  --mint: #eaf4df;
+  --canvas: #f3f6ee;
+  --paper: #ffffff;
+  --ink: #16271f;
+  --muted: #7c8981;
+  --line: #e7ece5;
+  --orange: #f0a05b;
+  --red: #db6e59;
+  --blue: #81b8c6;
+  --purple: #a18ccc;
+  --shadow: 0 13px 35px rgba(30, 59, 41, .055);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 28px; }
+body { margin: 0; background: var(--canvas); color: var(--ink); font-family: "DM Sans", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; }
+button, a, select { -webkit-tap-highlight-color: transparent; }
+button { color: inherit; }
+a { color: inherit; text-decoration: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+.app-shell { min-height: 100vh; }
+.sidebar { width: 248px; position: fixed; inset: 0 auto 0 0; z-index: 5; display: flex; flex-direction: column; padding: 27px 17px 17px; color: #edf6ef; background: radial-gradient(ellipse at 5% 100%, rgba(77, 132, 82, .22), transparent 36%), var(--forest-deep); }
+.brand { display: flex; align-items: center; gap: 11px; padding: 0 8px; margin-bottom: 46px; }
+.brand-mark { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 13px 13px 13px 5px; background: var(--leaf); color: var(--forest); transform: rotate(-3deg); }
+.brand-mark svg { width: 29px; height: 29px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.brand-copy { display: flex; flex-direction: column; gap: 2px; }
+.brand-copy strong { color: #fbfff9; font-family: Manrope, sans-serif; font-size: 14px; font-weight: 800; letter-spacing: -.5px; }
+.brand-copy small { color: #9ab6a5; font-size: 10px; letter-spacing: .2px; }
+.nav-label { padding: 0 11px; margin-bottom: 12px; color: #739381; font-size: 9px; font-weight: 700; letter-spacing: 1.3px; }
+.primary-nav { display: grid; gap: 5px; }
+.nav-link { height: 43px; display: flex; align-items: center; gap: 12px; padding: 0 11px; color: #aac0b2; border-radius: 10px; font-size: 12px; font-weight: 500; transition: background .18s, color .18s; }
+.nav-link:hover { color: #fff; background: rgba(255,255,255,.07); }
+.nav-link.active { color: #102e22; background: var(--leaf); font-weight: 700; box-shadow: 0 8px 22px rgba(213,242,103,.13); }
+.nav-icon { width: 17px; text-align: center; font-size: 17px; line-height: 1; }
+.nav-count { min-width: 19px; height: 19px; display: grid; place-items: center; margin-left: auto; color: #d7f26d; background: rgba(213,242,103,.13); border-radius: 7px; font-size: 10px; font-weight: 700; }
+.nav-link.active .nav-count { color: var(--forest); background: rgba(16,60,44,.1); }
+.sidebar-campus { display: flex; align-items: center; gap: 9px; margin: 27px 2px 0; padding: 13px 10px; border: 1px solid rgba(233,245,235,.1); border-radius: 11px; background: rgba(255,255,255,.035); }
+.campus-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--leaf); box-shadow: 0 0 0 4px rgba(213,242,103,.12); }
+.sidebar-campus span:nth-child(2) { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.sidebar-campus strong { overflow: hidden; color: #eaf4ed; font-size: 10px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar-campus small { color: #8ba696; font-size: 9px; }
+.chevron { margin-left: auto; color: #84a18f; font-size: 14px; }
+.sidebar-bottom { margin-top: auto; }
+.sidebar-help { margin: 18px 2px 18px; padding: 15px 12px 13px; border: 1px solid rgba(230,245,233,.09); border-radius: 12px; background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.025)); }
+.help-icon { width: 25px; height: 25px; display: grid; place-items: center; margin-bottom: 11px; color: var(--forest); background: var(--leaf); border-radius: 8px; font-size: 14px; }
+.sidebar-help strong { color: #f0f7f1; font-size: 11px; }
+.sidebar-help p { margin: 5px 0 11px; color: #95b09f; font-size: 10px; line-height: 1.5; }
+.text-button { padding: 0; color: var(--leaf); background: transparent; border: 0; font-size: 10px; font-weight: 700; cursor: pointer; }
+.text-button span { margin-left: 4px; }
+.profile-row { display: flex; align-items: center; gap: 9px; padding: 13px 5px 1px; border-top: 1px solid rgba(233,245,235,.11); }
+.avatar, .top-avatar { display: grid; place-items: center; flex: none; color: var(--forest); background: #d6e9b3; border: 2px solid rgba(255,255,255,.14); border-radius: 50%; font-size: 9px; font-weight: 800; }
+.avatar { width: 30px; height: 30px; }
+.profile-row > div:nth-child(2) { display: flex; flex-direction: column; gap: 3px; }
+.profile-row strong { color: #e7f2e9; font-size: 10px; font-weight: 600; }
+.profile-row small { color: #83a08e; font-size: 9px; }
+.more-button { padding: 2px 5px; color: #8b9991; background: transparent; border: 0; font-size: 19px; line-height: 1; cursor: pointer; }
+.profile-row .more-button, .profile-row .more-ornament { margin-left: auto; color: #91aa9a; }
+.more-ornament { padding: 2px 5px; color: #a2aca4; font-size: 17px; line-height: 1; }
+
+.main-content { min-height: 100vh; margin-left: 248px; }
+.topbar { height: 65px; display: flex; align-items: center; justify-content: space-between; padding: 0 42px; border-bottom: 1px solid #e9eee7; background: rgba(255,255,255,.57); }
+.breadcrumbs { display: flex; align-items: center; gap: 9px; color: #9aa49d; font-size: 11px; }
+.breadcrumbs strong { color: #394940; font-weight: 600; }
+.crumb-slash { color: #c5cec6; }
+.topbar-right { display: flex; align-items: center; gap: 17px; }
+.live-status { display: inline-flex; align-items: center; gap: 7px; padding: 6px 9px; color: #738077; background: #edf2e9; border-radius: 7px; font-size: 9px; font-weight: 600; }
+.live-status i { width: 6px; height: 6px; border-radius: 50%; background: #7cae59; box-shadow: 0 0 0 3px rgba(124,174,89,.12); }
+.live-status.offline { color: #a54f41; background: #fff0ec; }
+.live-status.offline i { background: #d97862; box-shadow: 0 0 0 3px rgba(217,120,98,.12); }
+.icon-button { position: relative; width: 29px; height: 29px; color: #708077; background: transparent; border: 0; font-size: 18px; cursor: pointer; }
+.icon-button b { position: absolute; top: 4px; right: 3px; width: 5px; height: 5px; background: var(--orange); border: 1px solid var(--canvas); border-radius: 50%; }
+.top-avatar { width: 30px; height: 30px; border-color: transparent; background: #e2edd2; font-size: 9px; }
+.page-wrap { max-width: 1510px; margin: 0 auto; padding: 32px 42px 20px; }
+.page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 23px; }
+.eyebrow { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; color: #77867b; font-size: 9px; font-weight: 700; letter-spacing: 1px; }
+.eyebrow-leaf { color: #6e9d3d; font-size: 13px; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { font-family: Manrope, "DM Sans", sans-serif; }
+h1 { margin: 0; color: var(--forest-deep); font-size: clamp(26px, 2.3vw, 34px); font-weight: 800; letter-spacing: -1.4px; line-height: 1.15; }
+.heading-period { color: #9bc535; }
+.heading-subtitle { margin: 7px 0 0; color: #87948a; font-size: 12px; }
+.heading-actions { display: flex; align-items: center; gap: 9px; }
+.select-wrap { position: relative; }
+.select-wrap:after { content: "⌄"; position: absolute; top: 50%; right: 12px; color: #708077; pointer-events: none; transform: translateY(-53%); }
+.select-wrap select, .select-small { height: 37px; appearance: none; padding: 0 32px 0 12px; color: #46564c; background: #fff; border: 1px solid #e4eae2; border-radius: 8px; outline: none; font-size: 10px; font-weight: 600; cursor: pointer; }
+.select-wrap select:focus, .select-small:focus { border-color: #8aac58; box-shadow: 0 0 0 3px rgba(169,202,54,.14); }
+.button { min-height: 37px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 14px; border: 0; border-radius: 8px; font-size: 10px; font-weight: 700; cursor: pointer; transition: transform .15s, box-shadow .15s, background .15s; }
+.button:hover { transform: translateY(-1px); }
+.button-primary { color: #f8fff4; background: var(--forest); box-shadow: 0 5px 13px rgba(16,60,44,.13); }
+.button-primary:hover { background: #19563e; box-shadow: 0 8px 18px rgba(16,60,44,.18); }
+.button-primary > span:first-child { color: var(--leaf); font-size: 15px; line-height: 10px; }
+
+.metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 13px; margin-bottom: 14px; }
+.metric-card { position: relative; min-height: 144px; overflow: hidden; padding: 15px 16px 12px; background: var(--paper); border: 1px solid rgba(225,233,224,.75); border-radius: 12px; box-shadow: 0 5px 17px rgba(33,57,37,.025); }
+.metric-card:after { position: absolute; top: -34px; right: -31px; width: 85px; height: 85px; content: ""; background: rgba(234,244,223,.45); border-radius: 50%; }
+.score-card { color: #f3f8eb; background: radial-gradient(circle at 94% 4%, rgba(213,242,103,.22), transparent 33%), linear-gradient(140deg, #174c36, #0f3728); border-color: #174c36; }
+.score-card:after { display: none; }
+.metric-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; }
+.metric-label { color: #77867c; font-size: 10px; font-weight: 600; }
+.score-card .metric-label { color: #c0d6c4; }
+.metric-icon { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px; font-size: 15px; font-weight: 700; }
+.icon-score { color: var(--leaf); background: rgba(213,242,103,.13); }
+.icon-energy { color: #65903c; background: #edf5df; }
+.icon-water { color: #4d9ca9; background: #e9f5f4; }
+.icon-waste { color: #a1784b; background: #f9f1e6; }
+.score-line { display: flex; align-items: baseline; gap: 2px; margin-top: 7px; }
+.score-line > strong { color: white; font-family: Manrope, sans-serif; font-size: 31px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.15; }
+.score-outof { color: #9bb8a3; font-size: 11px; }
+.trend-pill { display: inline-flex; align-items: center; justify-content: center; padding: 4px 6px; border-radius: 5px; font-size: 9px; font-weight: 700; white-space: nowrap; }
+.score-line .trend-pill { margin-left: auto; }
+.positive { color: #497442; background: #edf6e4; }
+.warning { color: #a16b2e; background: #fff1de; }
+.score-card .positive { color: #d9f37d; background: rgba(213,242,103,.15); }
+.score-meter { height: 4px; overflow: hidden; margin-top: 10px; background: rgba(255,255,255,.13); border-radius: 10px; }
+.score-meter span { height: 100%; display: block; background: var(--leaf); border-radius: inherit; transition: width .4s ease; }
+.metric-foot { margin: 7px 0 0; color: #a7c1ae; font-size: 9px; }
+.metric-value { display: flex; align-items: baseline; gap: 5px; margin-top: 9px; }
+.metric-value strong { color: #21372b; font-family: Manrope, sans-serif; font-size: 25px; font-weight: 800; letter-spacing: -1px; line-height: 1.15; }
+.metric-value > span { color: #8b988e; font-size: 10px; }
+.metric-bottom { display: flex; align-items: center; gap: 7px; margin-top: 6px; }
+.compare-text { color: #9ba69e; font-size: 9px; }
+.mini-bars { position: absolute; right: 15px; bottom: 12px; width: 78px; height: 23px; display: flex; align-items: end; gap: 3px; opacity: .8; }
+.mini-bars i { width: 5px; height: 45%; background: #9fca62; border-radius: 3px 3px 0 0; }
+.mini-bars i:nth-child(2n) { height: 63%; }.mini-bars i:nth-child(3n) { height: 35%; }.mini-bars i:nth-child(4n) { height: 78%; }.mini-bars i:nth-child(5n) { height: 52%; }.mini-bars i:last-child { height: 90%; background: var(--forest-2); }
+.water-spark i { background: #9fd2d2; }.water-spark i:last-child { background: #4d9ca9; }
+.mini-progress { width: 74px; height: 4px; overflow: hidden; position: absolute; right: 16px; bottom: 20px; background: #f0eee7; border-radius: 4px; }
+.mini-progress span { height: 100%; display: block; background: #d2a36e; border-radius: inherit; }
+
+.content-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, .92fr); gap: 14px; margin-bottom: 14px; }
+.panel { min-width: 0; background: var(--paper); border: 1px solid rgba(225,233,224,.8); border-radius: 12px; box-shadow: 0 5px 17px rgba(33,57,37,.025); }
+.energy-panel { padding: 18px 19px 13px; }
+.panel-heading, .section-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.panel-title-row { display: flex; align-items: center; gap: 9px; }
+.panel-heading h2, .section-heading h2 { margin: 0; color: #1c3226; font-size: 13px; font-weight: 800; letter-spacing: -.25px; }
+.panel-heading p, .section-heading p { margin: 5px 0 0; color: #8b978e; font-size: 10px; }
+.tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 7px; border-radius: 5px; font-size: 8px; font-weight: 700; }
+.tag-green { color: #558145; background: #eff6e9; }
+.tag-lavender { color: #7665a1; background: #f1eef9; }
+.tag-lavender i { color: #8d7ab8; font-style: normal; }
+.select-small { height: 29px; padding: 0 9px; color: #7c8980; border-color: #e9eee8; font-size: 9px; }
+.select-small span { margin-left: 8px; }
+.static-period { display: inline-flex; align-items: center; cursor: default; }
+.chart-summary { display: flex; align-items: baseline; gap: 11px; margin: 19px 0 0 43px; }
+.chart-summary > strong { color: #1f3829; font-family: Manrope, sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -.7px; }
+.chart-summary > strong small { color: #8d998f; font-family: "DM Sans", sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0; }
+.chart-change { color: #589353; font-size: 9px; font-weight: 700; }
+.chart-change small { color: #a1aaa3; font-weight: 400; }
+.chart-wrap { position: relative; height: 175px; margin: 0 4px 0 35px; padding: 3px 0 20px; }
+.y-labels { position: absolute; inset: 2px auto 14px -34px; display: flex; flex-direction: column; justify-content: space-between; color: #a4ada6; font-size: 8px; }
+.energy-chart { width: 100%; height: 100%; overflow: visible; }
+.grid-lines path { fill: none; stroke: #edf0ec; stroke-width: 1; stroke-dasharray: 3 4; }
+.chart-area { fill: url(#areaFill); }
+.chart-line { fill: none; stroke: #4d985b; stroke-width: 2.8; stroke-linecap: round; }
+.chart-point { fill: #fff; stroke: #4d985b; stroke-width: 2.4; }
+.active-point { fill: var(--leaf); stroke: var(--forest); stroke-width: 2; }
+.x-labels { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; padding: 0 0; color: #99a49b; font-size: 8px; }
+.chart-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px solid #eff1ed; color: #929e94; font-size: 9px; }
+.chart-footer > span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+.chart-footer strong { color: #526257; font-weight: 700; }
+.legend-dot { width: 7px; height: 7px; background: #4d985b; border-radius: 3px; }
+.breakdown-panel { padding: 18px 18px 13px; }
+.panel-more { font-size: 17px; }
+.breakdown-score { display: flex; align-items: center; gap: 14px; margin: 17px 0 14px; padding: 12px; border-radius: 10px; background: linear-gradient(110deg, #f3f7ed, #fafbf8); }
+.score-ring { position: relative; width: 74px; height: 74px; flex: none; }
+.score-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.score-ring circle { fill: none; stroke-width: 7; }
+.ring-bg { stroke: #e2eadb; }
+.ring-value { stroke: #5d994c; stroke-linecap: round; stroke-dasharray: 257.6; stroke-dashoffset: 56.7; }
+.score-ring > div { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+.score-ring strong { color: #23442c; font-family: Manrope, sans-serif; font-size: 18px; font-weight: 800; line-height: 1.1; }
+.score-ring small { color: #97a392; font-size: 7px; }
+.breakdown-label { color: #35543d; font-size: 11px; }
+.breakdown-caption { margin: 4px 0 0; color: #839084; font-size: 9px; line-height: 1.5; }
+.category-list { display: grid; gap: 11px; }
+.category-row { display: grid; grid-template-columns: 18px 1fr auto 68px; align-items: center; gap: 7px; }
+.category-symbol { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 6px; font-size: 11px; font-weight: 700; }
+.energy-dot { color: #678a42; background: #edf5df; }.water-dot { color: #4d9ca9; background: #eaf5f5; }.waste-dot { color: #a37c4a; background: #f8f2e8; }
+.category-name { color: #66746a; font-size: 9px; }
+.category-row > strong { color: #3b5141; font-size: 9px; }
+.category-track { height: 4px; overflow: hidden; background: #eff2ec; border-radius: 5px; }
+.category-track i { height: 100%; display: block; background: #6aa05a; border-radius: inherit; }
+.category-row:nth-child(2) .category-track i { background: #7db8be; }.category-row:nth-child(3) .category-track i { background: #c4a46a; }
+.inline-link { padding: 0; color: #557e43; background: transparent; border: 0; font-size: 9px; font-weight: 700; cursor: pointer; }
+.inline-link span { margin-left: 4px; font-size: 12px; }
+.breakdown-panel > .inline-link { margin-top: 16px; }
+
+.insights-panel { padding: 18px 19px 13px; margin-bottom: 14px; }
+.section-heading { align-items: center; }
+.section-heading > .inline-link { flex: none; }
+.insight-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 11px; margin-top: 17px; }
+.insight-card { position: relative; min-width: 0; padding: 13px 13px 11px; border: 1px solid #e9eee8; border-radius: 10px; background: #fff; transition: transform .18s, box-shadow .18s; }
+.insight-card:hover { transform: translateY(-2px); box-shadow: 0 10px 23px rgba(32,65,41,.07); }
+.insight-water { border-top: 2px solid #e3a166; }.insight-energy { border-top: 2px solid #95b954; }.insight-waste { border-top: 2px solid #9c8ac2; }
+.insight-card-top { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; }
+.insight-icon { width: 25px; height: 25px; display: grid; place-items: center; color: #3f825d; background: #edf6e5; border-radius: 8px; font-size: 14px; font-weight: 700; }
+.insight-water .insight-icon { color: #b46e38; background: #fff0dd; }.insight-waste .insight-icon { color: #76639f; background: #f0edf8; }
+.severity { display: inline-flex; align-items: center; gap: 5px; padding: 4px 6px; border-radius: 5px; font-size: 8px; font-weight: 700; }
+.severity i { width: 5px; height: 5px; display: inline-block; border-radius: 50%; background: currentColor; }
+.severity-high { color: #ad6a36; background: #fff0df; }.severity-medium { color: #758d3e; background: #f2f6e4; }.severity-low { color: #7b6a9f; background: #f1eef8; }
+.dots-button { margin-left: auto; padding: 0 2px; color: #a2aca4; background: transparent; border: 0; font-size: 16px; line-height: 1; cursor: pointer; }
+.insight-category { color: #9aa49d; font-size: 8px; font-weight: 700; letter-spacing: .6px; }
+.insight-card h3 { margin: 6px 0 5px; color: #263a2e; font-size: 11px; font-weight: 800; letter-spacing: -.15px; }
+.insight-card > p { min-height: 37px; margin: 0; color: #818e84; font-size: 9px; line-height: 1.5; }
+.insight-impact { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #f0f2ee; }
+.insight-impact span { color: #9aa39c; font-size: 8px; }
+.insight-impact strong { color: #426b40; font-size: 11px; }
+.insight-impact small { color: #91a093; font-size: 8px; font-weight: 500; }
+.insight-action { width: 100%; display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding: 8px 9px; color: #355c3b; background: #f3f7ee; border: 0; border-radius: 6px; font-size: 9px; font-weight: 700; cursor: pointer; transition: background .15s; }
+.insight-action:hover { background: #e8f2dc; }
+.insight-action span { font-size: 13px; }
+.demo-note { display: flex; align-items: center; gap: 7px; margin-top: 11px; padding: 8px 10px; color: #718077; background: #f7f8f4; border: 1px dashed #dfe7db; border-radius: 7px; font-size: 8px; }
+.demo-note span { color: #709a48; font-size: 11px; }
+
+.actions-impact-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); gap: 14px; margin-bottom: 14px; }
+.actions-panel, .impact-panel { padding: 17px 18px 15px; }
+.compact-heading p { font-size: 9px; }
+.action-count { padding: 4px 6px; color: #8a8f6c; background: #f5f4e9; border-radius: 5px; font-size: 8px; font-weight: 700; }
+.action-list { margin-top: 12px; }
+.action-row { display: grid; grid-template-columns: 27px minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #eff2ee; }
+.action-row:first-child { border-top: 0; }
+.action-icon { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 8px; font-size: 13px; font-weight: 700; }
+.action-icon.water { color: #4b9eaa; background: #ebf6f5; }.action-icon.energy { color: #688d3f; background: #edf5e2; }.action-icon.waste { color: #a37b48; background: #f8f1e6; }
+.action-copy { min-width: 0; }
+.action-copy strong { display: block; overflow: hidden; color: #354a3b; font-size: 9px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.action-copy span { display: block; margin-top: 3px; color: #98a198; font-size: 8px; }
+.action-copy em { margin-left: 5px; color: #60854c; font-style: normal; }
+.action-button { min-width: 71px; padding: 6px 8px; color: #466e41; background: #f0f6e9; border: 0; border-radius: 6px; font-size: 8px; font-weight: 700; cursor: pointer; }
+.action-button:hover { background: #e4f0d7; }
+.action-row.completed .action-icon { color: #f4faed; background: #5b8b4d; }
+.action-row.completed .action-copy strong { color: #849187; text-decoration: line-through; }
+.action-row.completed .action-button { color: #89968c; background: #f1f3ef; cursor: default; }
+.action-row.attention-pulse { border-radius: 8px; background: #f3f8e8; box-shadow: 0 0 0 5px #f3f8e8; animation: rowPulse 1.1s ease-in-out 2; }
+@keyframes rowPulse { 50% { background: #e5f1cb; box-shadow: 0 0 0 5px #e5f1cb; } }
+.impact-panel { color: #eef7e9; background: radial-gradient(circle at 100% 0%, rgba(213,242,103,.17), transparent 36%), linear-gradient(145deg,#194e37,#103526); border-color: #174b35; }
+.impact-panel .section-heading h2 { color: #f1f7ee; }
+.impact-panel .section-heading p { color: #a6c0aa; }
+.impact-panel .tag-green { color: #d8ef8a; background: rgba(213,242,103,.13); }
+.impact-panel .more-button { color: #a5c0ab; }
+.impact-highlight { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 11px; border: 1px solid rgba(224,245,223,.1); border-radius: 9px; background: rgba(255,255,255,.055); }
+.impact-leaf { width: 30px; height: 30px; display: grid; place-items: center; flex: none; color: var(--forest); background: var(--leaf); border-radius: 9px; font-size: 15px; }
+.impact-highlight strong { color: #f3f7ed; font-size: 9px; }
+.impact-highlight p { margin: 4px 0 0; color: #a2bea8; font-size: 8px; line-height: 1.4; }
+.impact-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 13px 0; }
+.impact-stats > div { display: flex; align-items: flex-start; flex-direction: column; gap: 4px; padding: 9px 8px; background: rgba(255,255,255,.055); border: 1px solid rgba(230,245,230,.07); border-radius: 8px; }
+.impact-stat-icon { width: 17px; height: 17px; display: grid; place-items: center; border-radius: 5px; font-size: 11px; }
+.saved-energy { color: #d6ef84; background: rgba(213,242,103,.13); }.saved-water { color: #90d2d2; background: rgba(129,184,198,.13); }.saved-waste { color: #f2c28d; background: rgba(240,160,91,.13); }
+.impact-stats strong { color: #f4f8ee; font-family: Manrope, sans-serif; font-size: 15px; font-weight: 800; letter-spacing: -.4px; }
+.impact-stats strong small { color: #acc5af; font-family: "DM Sans", sans-serif; font-size: 8px; font-weight: 500; letter-spacing: 0; }
+.impact-stats > div > span:last-child { color: #a5bea9; font-size: 8px; }
+.impact-progress { margin: 11px 0 12px; }
+.impact-progress > div:first-child { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; color: #afc7b3; font-size: 8px; }
+.impact-progress strong { color: var(--leaf); font-size: 9px; }
+.goal-track { height: 5px; overflow: hidden; background: rgba(255,255,255,.12); border-radius: 5px; }
+.goal-track i { height: 100%; display: block; background: var(--leaf); border-radius: inherit; transition: width .35s ease; }
+.button-light { color: #173b29; background: #e6f3b6; }
+.button-light:hover { background: var(--leaf); }
+.full-button { width: 100%; }
+.full-button span { margin-left: auto; font-size: 13px; }
+
+.data-strip { min-height: 49px; display: flex; align-items: center; gap: 17px; padding: 9px 13px; background: rgba(255,255,255,.69); border: 1px solid #e6ece4; border-radius: 10px; }
+.data-strip > div:first-child { display: flex; align-items: center; gap: 8px; margin-right: auto; }
+.data-strip-icon { width: 25px; height: 25px; display: grid; place-items: center; color: #548047; background: #edf5e4; border-radius: 7px; font-size: 14px; }
+.data-strip > div:first-child > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+.data-strip strong { color: #56665a; font-size: 9px; }
+.data-strip small { color: #9aa49b; font-size: 8px; }
+.source-chip { display: inline-flex; align-items: center; gap: 5px; color: #77837a; font-size: 8px; white-space: nowrap; }
+.source-chip b { color: #405747; font-size: 8px; font-weight: 700; }
+.source-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.source-action { min-height: 28px; padding: 0 8px; color: #416741; background: #f0f6e9; border: 1px solid #e4ecd9; border-radius: 6px; font-size: 8px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.source-action:hover { color: #163b29; background: #e7f2d4; }
+.source-chip i { width: 6px; height: 6px; display: inline-block; border-radius: 50%; }
+.source-green { background: #73a45f; }.source-blue { background: #70adb9; }.source-orange { background: #d0a36e; }.source-purple { background: #9a87c1; }
+.source-state { display: inline-flex; align-items: center; gap: 5px; padding-left: 12px; color: #9aa49b; border-left: 1px solid #e6ebe3; font-size: 8px; white-space: nowrap; }
+.source-state i { width: 5px; height: 5px; display: inline-block; background: #b2bcb2; border-radius: 50%; }
+.footer { display: flex; justify-content: space-between; gap: 12px; padding: 15px 2px 3px; color: #a3aca4; font-size: 8px; }
+.footer span span { padding: 0 3px; color: #c1c9c0; }
+
+.modal-backdrop { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(8,28,19,.5); backdrop-filter: blur(5px); }
+.modal-backdrop.open { display: flex; animation: fadeIn .16s ease-out; }
+.report-modal { width: min(100%, 420px); padding: 23px; background: #fff; border: 1px solid rgba(255,255,255,.7); border-radius: 17px; box-shadow: 0 25px 80px rgba(5,22,13,.28); animation: riseIn .2s ease-out; }
+.modal-top { display: flex; align-items: center; justify-content: space-between; }
+.modal-icon { width: 34px; height: 34px; display: grid; place-items: center; color: #183e2c; background: var(--leaf); border-radius: 10px; font-size: 21px; }
+.modal-close { width: 28px; height: 28px; color: #89958c; background: #f3f5f1; border: 0; border-radius: 8px; font-size: 19px; cursor: pointer; }
+.report-modal h2 { margin: 15px 0 5px; color: #183928; font-size: 20px; font-weight: 800; letter-spacing: -.7px; }
+.modal-copy { margin: 0 0 17px; color: #89958c; font-size: 11px; }
+.report-modal form { display: grid; gap: 12px; }
+.report-modal label { display: grid; gap: 6px; color: #4f6053; font-size: 10px; font-weight: 700; }
+.report-modal select, .report-modal textarea { width: 100%; padding: 10px 11px; color: #34463a; background: #fbfcfa; border: 1px solid #e4eae1; border-radius: 8px; outline: none; font-size: 10px; }
+.report-modal input { width: 100%; padding: 10px 11px; color: #34463a; background: #fbfcfa; border: 1px solid #e4eae1; border-radius: 8px; outline: none; font-size: 10px; }
+.report-modal textarea { resize: vertical; line-height: 1.5; }
+.report-modal select:focus, .report-modal textarea:focus, .report-modal input:focus { border-color: #8eae57; box-shadow: 0 0 0 3px rgba(169,202,54,.14); }
+.report-modal [hidden] { display: none !important; }
+.audit-fields { display: grid; gap: 12px; }
+.audit-fields label { display: grid; gap: 6px; }
+.modal-footnote { margin: 12px 0 0; color: #a0aaa1; font-size: 8px; text-align: center; }
+.empty-state { grid-column: 1 / -1; padding: 24px; color: #87948a; background: #f8faf6; border: 1px dashed #dce6d8; border-radius: 10px; font-size: 10px; text-align: center; }
+.toast { position: fixed; right: 24px; bottom: 24px; z-index: 30; max-width: min(380px, calc(100vw - 30px)); padding: 12px 15px; color: #f4f9f1; background: #173d2b; border: 1px solid rgba(213,242,103,.25); border-radius: 10px; box-shadow: 0 12px 30px rgba(16,40,26,.2); font-size: 10px; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+.toast.show { opacity: 1; transform: translateY(0); }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes riseIn { from { opacity: .6; transform: translateY(9px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (min-width: 1500px) { .page-wrap { padding-left: 56px; padding-right: 56px; } .topbar { padding-left: 56px; padding-right: 56px; } }
+@media (max-width: 1180px) {
+  .sidebar { width: 218px; }.main-content { margin-left: 218px; }.topbar { padding: 0 27px; }.page-wrap { padding: 27px 27px 18px; }
+  .metric-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }.content-grid { grid-template-columns: minmax(0,1.45fr) minmax(270px,.9fr); }.data-strip { flex-wrap: wrap; gap: 10px 15px; }.data-strip > div:first-child { width: 100%; }.source-actions { margin-left: 0; }
+}
+@media (max-width: 850px) {
+  .sidebar { width: 66px; align-items: center; padding: 19px 8px 12px; }.brand { padding: 0; margin-bottom: 37px; }.brand-mark { width: 39px; height: 39px; }.brand-copy, .nav-label, .nav-link:not(.active), .nav-link.active { font-size: 0; }.primary-nav { width: 100%; }.nav-link { justify-content: center; padding: 0; gap: 0; }.nav-icon { font-size: 18px; }.nav-link.active { position: relative; }.nav-link.active .nav-icon { font-size: 18px; }.nav-count, .sidebar-campus, .sidebar-help, .profile-row > div:nth-child(2), .profile-row .more-button, .profile-row .more-ornament { display: none; }.sidebar-bottom { width: 100%; }.profile-row { justify-content: center; padding: 12px 0 0; }.main-content { margin-left: 66px; }
+  .content-grid, .actions-impact-grid { grid-template-columns: 1fr; }.breakdown-panel { min-height: auto; }.breakdown-score { max-width: 350px; }.category-list { max-width: 470px; grid-template-columns: repeat(3,1fr); gap: 8px; }.category-row { grid-template-columns: 18px auto auto; }.category-track { grid-column: 2 / 4; width: 100%; }.insight-grid { grid-template-columns: 1fr; }.insight-card > p { min-height: auto; }.insight-card { padding: 14px; }
+}
+@media (max-width: 570px) {
+  .topbar { height: 54px; padding: 0 15px; }.topbar-right { gap: 9px; }.breadcrumbs { font-size: 10px; }.live-status { padding: 5px 7px; font-size: 8px; }.page-wrap { padding: 24px 14px 16px; }.page-heading { display: block; margin-bottom: 18px; }.heading-actions { margin-top: 15px; }.heading-actions > * { flex: 1; }.select-wrap select { width: 100%; }.button { padding: 0 9px; font-size: 9px; }
+  .metric-grid { gap: 9px; }.metric-card { min-height: 132px; padding: 12px; }.metric-label { font-size: 9px; }.metric-value strong { font-size: 22px; }.score-line > strong { font-size: 28px; }.metric-icon { width: 23px; height: 23px; }.mini-bars { opacity: .55; }
+  .energy-panel, .breakdown-panel, .insights-panel, .actions-panel, .impact-panel { padding: 14px 13px; }.panel-heading h2, .section-heading h2 { font-size: 12px; }.chart-wrap { height: 150px; margin-left: 31px; }.chart-summary { margin-left: 36px; }.chart-footer { font-size: 8px; }.chart-footer > span:last-child { text-align: right; }
+  .section-heading { align-items: flex-start; }.section-heading > .inline-link { font-size: 8px; }.insight-grid { gap: 9px; }.action-row { grid-template-columns: 26px minmax(0,1fr) auto; gap: 7px; }.action-button { min-width: 62px; padding: 6px; }.impact-stats { gap: 5px; }.impact-stats > div { padding: 8px 6px; }.impact-stats strong { font-size: 13px; }.data-strip { gap: 9px 12px; }.source-chip { font-size: 7px; }.source-actions { width: 100%; }.source-action { flex: 1; }.source-state { display: none; }.footer { flex-direction: column; gap: 5px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Green Campus AI home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M25.9 5.1C16.4 5.5 8 8.9 7 17c-.5 4.1 2.4 7.1 6.5 6.7 8.1-.8 11.5-9.3 12.4-18.6ZM7 27c2.9-6.8 7.4-11.1 14-14"/></svg>
+        </span>
+        <span class="brand-copy"><strong>green campus</strong><small>AI sustainability</small></span>
+      </a>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview" data-nav="overview"><span class="nav-icon">◫</span> Overview</a>
+        <a class="nav-link" href="resources.html" data-nav="resources"><span class="nav-icon">◉</span> Resource dashboard</a>
+        <a class="nav-link" href="insights.html" data-nav="insights"><span class="nav-icon">⌁</span> AI insights <span class="nav-count">3</span></a>
+        <a class="nav-link" href="actions.html" data-nav="actions"><span class="nav-icon">✓</span> Student actions</a>
+        <a class="nav-link" href="impact.html" data-nav="impact"><span class="nav-icon">↗</span> Impact</a>
+      </nav>
+
+      <div class="sidebar-campus">
+        <span class="campus-dot"></span>
+        <span><strong>Northview University</strong><small>Campus workspace</small></span>
+        <span class="chevron">⌄</span>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-help">
+          <span class="help-icon">✳</span>
+          <strong>Small actions add up.</strong>
+          <p>Every report helps make campus a little greener.</p>
+          <button class="text-button" id="sidebarReport">Report an issue <span>↗</span></button>
+        </div>
+        <div class="profile-row">
+          <div class="avatar">JD</div>
+          <div><strong>Jordan Davis</strong><small>Student volunteer</small></div>
+          <span class="more-ornament" aria-hidden="true">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong>Overview</strong></div>
+        <div class="topbar-right">
+          <span class="live-status" id="connectionStatus"><i></i> Connecting…</span>
+          <button class="icon-button" id="notificationsButton" aria-label="Jump to insights">♧<b></b></button>
+          <div class="top-avatar">JD</div>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-leaf">✳</span> MONDAY, NOVEMBER 25, 2026</p>
+            <h1>Campus overview<span class="heading-period">.</span></h1>
+            <p class="heading-subtitle">Here’s how your campus is doing today.</p>
+          </div>
+          <div class="heading-actions">
+            <label class="select-wrap">
+              <span class="sr-only">Select campus building</span>
+              <select id="buildingSelect" aria-label="Select campus building">
+                <option value="all">All buildings</option>
+                <option value="library">Main library</option>
+                <option value="science">Science block</option>
+                <option value="residence">Residence hall</option>
+              </select>
+            </label>
+            <button class="button button-primary" id="reportButton"><span>＋</span> Report an issue</button>
+          </div>
+        </section>
+
+        <section class="metric-grid" aria-label="Today's sustainability metrics">
+          <article class="metric-card score-card">
+            <div class="metric-top"><span class="metric-label">Sustainability score</span><span class="metric-icon icon-score">✳</span></div>
+            <div class="score-line"><strong id="scoreValue">78</strong><span class="score-outof">/100</span><span class="trend-pill positive">↑ 6 pts</span></div>
+            <div class="score-meter"><span id="scoreMeter" style="width:78%"></span></div>
+            <p class="metric-foot">Equal-weighted benchmark score</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-label">Energy used today</span><span class="metric-icon icon-energy">ϟ</span></div>
+            <div class="metric-value"><strong id="energyValue">1,284</strong><span>kWh</span></div>
+            <div class="metric-bottom" id="energyTrend"><span class="trend-pill positive">—</span><span class="compare-text">vs prior 6 days</span></div>
+            <div class="mini-bars energy-spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-label">Water used today</span><span class="metric-icon icon-water">≈</span></div>
+            <div class="metric-value"><strong id="waterValue">18,620</strong><span>L</span></div>
+            <div class="metric-bottom" id="waterTrend"><span class="trend-pill warning">—</span><span class="compare-text">vs prior 6 days</span></div>
+            <div class="mini-bars water-spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-label">Waste sorted correctly</span><span class="metric-icon icon-waste">♲</span></div>
+            <div class="metric-value"><strong id="wasteValue">72</strong><span>%</span></div>
+            <div class="metric-bottom" id="wasteTrend"><span class="trend-pill positive">Audit</span><span class="compare-text">latest sample</span></div>
+            <div class="mini-progress"><span style="width:72%"></span></div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel energy-panel">
+            <div class="panel-heading">
+              <div><div class="panel-title-row"><h2>Energy consumption</h2><span class="tag tag-green">On track</span></div><p>Daily electricity use across campus</p></div>
+              <span class="select-small static-period">Last 7 days</span>
+            </div>
+            <div class="chart-summary"><strong id="chartTotal">8,942 <small>kWh</small></strong><span class="chart-change">↓ 8.2% <small>vs. previous week</small></span></div>
+            <div class="chart-wrap">
+              <div class="y-labels"><span>2,000</span><span>1,500</span><span>1,000</span><span>500</span><span>0</span></div>
+              <svg class="energy-chart" viewBox="0 0 700 190" role="img" aria-label="Energy use trend over the last seven days">
+                <defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#34875c" stop-opacity=".20"/><stop offset="100%" stop-color="#34875c" stop-opacity="0"/></linearGradient></defs>
+                <g class="grid-lines"><path d="M0 12H700M0 52H700M0 92H700M0 132H700M0 172H700"/></g>
+                <path class="chart-area" id="chartArea" d="M0 89 C38 84 51 61 100 68 S166 108 200 99 S269 52 300 60 S367 97 400 83 S467 39 500 51 S568 75 600 55 S666 34 700 40 L700 172 L0 172Z"/>
+                <path class="chart-line" id="chartLine" d="M0 89 C38 84 51 61 100 68 S166 108 200 99 S269 52 300 60 S367 97 400 83 S467 39 500 51 S568 75 600 55 S666 34 700 40"/>
+                <g id="chartPoints"><circle class="chart-point" cx="600" cy="55" r="4"/><circle class="chart-point active-point" cx="700" cy="40" r="5"/></g>
+              </svg>
+              <div class="x-labels"><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span><span>Mon</span></div>
+            </div>
+            <div class="chart-footer"><span><i class="legend-dot"></i> Electricity use</span><span>Peak use: <strong>1,760 kWh</strong> on Friday</span></div>
+          </article>
+
+          <article class="panel breakdown-panel">
+            <div class="panel-heading">
+              <div><h2>Campus breakdown</h2><p>Score by sustainability area</p></div>
+              <span class="more-ornament panel-more" aria-hidden="true">···</span>
+            </div>
+            <div class="breakdown-score"><div class="score-ring"><svg viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="41"/><circle class="ring-value" cx="50" cy="50" r="41"/></svg><div><strong id="ringScore">78</strong><small>overall</small></div></div><div><strong class="breakdown-label">Good progress</strong><p class="breakdown-caption">You're 12 points from<br>your campus goal.</p></div></div>
+            <div class="category-list">
+              <div class="category-row"><span class="category-symbol energy-dot">ϟ</span><span class="category-name">Energy</span><strong id="energyScore">82</strong><div class="category-track"><i style="width:82%"></i></div></div>
+              <div class="category-row"><span class="category-symbol water-dot">≈</span><span class="category-name">Water</span><strong id="waterScore">69</strong><div class="category-track"><i style="width:69%"></i></div></div>
+              <div class="category-row"><span class="category-symbol waste-dot">♲</span><span class="category-name">Waste</span><strong id="wasteScore">83</strong><div class="category-track"><i style="width:83%"></i></div></div>
+            </div>
+            <button class="inline-link" id="scoreMethod">How scores are calculated <span>↗</span></button>
+          </article>
+        </section>
+
+        <section class="panel insights-panel" id="insights">
+          <div class="section-heading">
+            <div><div class="panel-title-row"><h2>AI insights</h2><span class="tag tag-lavender"><i>✳</i> 3 new</span></div><p>Patterns worth your attention, prioritized by potential impact.</p></div>
+            <button class="inline-link" id="allInsights">Refresh insights <span>↻</span></button>
+          </div>
+          <div class="insight-grid" id="insightGrid">
+            <article class="insight-card insight-water">
+              <div class="insight-card-top"><span class="insight-icon">≈</span><span class="severity severity-high"><i></i> High priority</span></div>
+              <span class="insight-category">WATER · MAIN LIBRARY</span>
+              <h3>Unusual overnight water use</h3>
+              <p>Flow stayed elevated between 1–4 AM. This may indicate a running fixture or a small leak.</p>
+              <div class="insight-impact"><span>Potential savings</span><strong>~3,200 L <small>/ week</small></strong></div>
+              <button class="insight-action" data-action="water">Review water alert <span>→</span></button>
+            </article>
+            <article class="insight-card insight-energy">
+              <div class="insight-card-top"><span class="insight-icon">ϟ</span><span class="severity severity-medium"><i></i> Medium</span></div>
+              <span class="insight-category">ENERGY · SCIENCE BLOCK</span>
+              <h3>After-hours energy spike</h3>
+              <p>Electricity use was 24% above its usual level after 9 PM on three nights this week.</p>
+              <div class="insight-impact"><span>Potential savings</span><strong>~45 kWh <small>/ day</small></strong></div>
+              <button class="insight-action" data-action="energy">See suggested action <span>→</span></button>
+            </article>
+            <article class="insight-card insight-waste">
+              <div class="insight-card-top"><span class="insight-icon">♲</span><span class="severity severity-low"><i></i> Opportunity</span></div>
+              <span class="insight-category">WASTE · STUDENT COMMONS</span>
+              <h3>Recycling contamination rising</h3>
+              <p>Recent waste audits found food packaging in recycling bins. Clearer labels may help.</p>
+              <div class="insight-impact"><span>Opportunity</span><strong>~18 kg <small>/ week</small></strong></div>
+              <button class="insight-action" data-action="waste">Explore bin audit <span>→</span></button>
+            </article>
+          </div>
+          <div class="demo-note"><span>✳</span> Demo analysis uses sample readings and rules. Connect campus meters and a trained waste classifier for live AI analysis.</div>
+        </section>
+
+        <section class="actions-impact-grid">
+          <article class="panel actions-panel" id="actions">
+            <div class="section-heading compact-heading">
+              <div><div class="panel-title-row"><h2>Recommended actions</h2><span class="action-count" id="openCount">3 open</span></div><p>Small steps with a measurable campus impact.</p></div>
+              <a class="inline-link" href="actions.html">See all <span>→</span></a>
+            </div>
+            <div class="action-list" id="actionList"></div>
+          </article>
+
+          <article class="panel impact-panel" id="impact">
+            <div class="section-heading compact-heading">
+              <div><div class="panel-title-row"><h2>Student impact</h2><span class="tag tag-green">This month</span></div><p>Progress from campus actions</p></div>
+              <span class="more-ornament panel-more" aria-hidden="true">···</span>
+            </div>
+            <div class="impact-highlight"><div class="impact-leaf">✳</div><div><strong id="impactHeadline">A greener campus starts with us.</strong><p id="impactSubline">Complete an action to add to this month's impact.</p></div></div>
+            <div class="impact-stats">
+              <div><span class="impact-stat-icon saved-energy">ϟ</span><strong id="savedEnergy">0 <small>kWh</small></strong><span>Est. energy impact</span></div>
+              <div><span class="impact-stat-icon saved-water">≈</span><strong id="savedWater">0 <small>L</small></strong><span>Est. water impact</span></div>
+              <div><span class="impact-stat-icon saved-waste">♲</span><strong id="savedWaste">0 <small>kg</small></strong><span>Est. waste diverted</span></div>
+            </div>
+            <div class="impact-progress"><div><span>Campus monthly goal</span><strong id="goalPercent">0%</strong></div><div class="goal-track"><i id="goalBar" style="width:0%"></i></div></div>
+            <a class="button button-light full-button" href="actions.html">Find an action <span>→</span></a>
+          </article>
+        </section>
+
+        <section class="data-strip">
+          <div><span class="data-strip-icon">⌘</span><span><strong>Connected data sources</strong><small>Persistent local app records</small></span></div>
+          <span class="source-chip"><i class="source-green"></i> Energy <b id="energyRecords">—</b></span>
+          <span class="source-chip"><i class="source-blue"></i> Water <b id="waterRecords">—</b></span>
+          <span class="source-chip"><i class="source-orange"></i> Waste audits <b id="wasteRecords">—</b></span>
+          <span class="source-chip"><i class="source-purple"></i> Reports <b id="reportRecords">—</b></span>
+          <div class="source-actions"><button class="source-action" id="readingButton">＋ Add reading</button><button class="source-action" id="auditButton">＋ Waste audit</button></div>
+        </section>
+
+        <footer class="footer"><span>Green Campus AI <span>·</span> Hackathon prototype</span><span>Transparent insights. Measurable action.</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="reportModal" aria-hidden="true">
+    <section class="report-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-top"><div class="modal-icon">＋</div><button class="modal-close" id="closeModal" aria-label="Close">×</button></div>
+      <h2 id="modalTitle">Report a campus issue</h2>
+      <p class="modal-copy">Help the facilities team investigate a sustainability issue.</p>
+      <form id="reportForm">
+        <label>Issue type<select id="issueType" required><option value="Water">Water leak or unusual use</option><option value="Energy">Energy waste</option><option value="Waste">Waste sorting problem</option></select></label>
+        <label>Building<select id="issueBuilding" required><option value="library">Main library</option><option value="science">Science block</option><option value="residence">Residence hall</option><option value="commons">Student commons</option></select></label>
+        <label>What did you notice?<textarea id="issueDescription" rows="3" minlength="5" maxlength="500" placeholder="Add a short description…" required></textarea></label>
+        <button class="button button-primary full-button" type="submit">Submit report <span>→</span></button>
+      </form>
+      <p class="modal-footnote">Reports are saved to this app’s local database.</p>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="entryModal" aria-hidden="true">
+    <section class="report-modal" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
+      <div class="modal-top"><div class="modal-icon">⌁</div><button class="modal-close" id="closeEntryModal" aria-label="Close">×</button></div>
+      <h2 id="entryModalTitle">Add campus data</h2>
+      <p class="modal-copy">Save a daily meter total or record a waste audit.</p>
+      <form id="entryForm">
+        <label>Data type<select id="entryType"><option value="energy">Energy reading</option><option value="water">Water reading</option><option value="waste">Waste audit</option></select></label>
+        <label>Building<select id="entryBuilding"><option value="library">Main library</option><option value="science">Science block</option><option value="residence">Residence hall</option><option value="commons">Student commons</option></select></label>
+        <label id="readingField">Today’s total <span id="readingUnit">(kWh)</span><input id="readingValue" type="number" min="0.1" step="any" placeholder="e.g. 420" required></label>
+        <div id="auditFields" class="audit-fields" hidden>
+          <label>Total items checked<input id="auditTotal" type="number" min="1" max="10000" step="1" placeholder="e.g. 100"></label>
+          <label>Items sorted correctly<input id="auditCorrect" type="number" min="0" step="1" placeholder="e.g. 72"></label>
+          <label>Audit note (optional)<textarea id="auditNote" rows="2" maxlength="300" placeholder="What did the audit find?"></textarea></label>
+        </div>
+        <button class="button button-primary full-button" type="submit">Save campus data <span>→</span></button>
+      </form>
+      <p class="modal-footnote">Records are stored in the local SQLite database.</p>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+const $ = (selector) => document.querySelector(selector);
+const numberFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+const dateFormat = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+const modalIds = ["reportModal", "entryModal"];
+const LOCAL_STORAGE_KEY = "green-campus-ai-local-v1";
+const LOCAL_BUILDINGS = {
+  library: { name: "Main library", energyTarget: 343, waterTarget: 4457, metered: true },
+  science: { name: "Science block", energyTarget: 420, waterTarget: 4913, metered: true },
+  residence: { name: "Residence hall", energyTarget: 290, waterTarget: 3478, metered: true },
+  commons: { name: "Student commons", energyTarget: 155, waterTarget: 2450, metered: false }
+};
+let toastTimer;
+let currentDashboard = null;
+let memoryStore = null;
+
+function showToast(message) {
+  const toast = $("#toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toast.classList.remove("show"), 3200);
+}
+
+function localDate(offset = 0) {
+  const day = new Date();
+  day.setHours(12, 0, 0, 0);
+  day.setDate(day.getDate() + offset);
+  return `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
+}
+
+function createLocalSeed() {
+  const state = { readings: [], audits: [], reports: [], actions: [], nextReportId: 1 };
+  const samples = {
+    energy: {
+      library: [392, 384, 376, 398, 388, 391, 418],
+      science: [432, 428, 435, 439, 422, 428, 512],
+      residence: [358, 350, 362, 355, 349, 357, 354]
+    },
+    water: {
+      library: [5200, 5100, 5050, 5180, 5150, 5210, 6460],
+      science: [7050, 6980, 7100, 7020, 7140, 7010, 7120],
+      residence: [4950, 5030, 4990, 5100, 5160, 5120, 5040]
+    }
+  };
+  Object.entries(samples).forEach(([metric, buildings]) => Object.entries(buildings).forEach(([building, values]) => {
+    values.forEach((value, index) => state.readings.push({ metric, building, date: localDate(index - 6), value }));
+  }));
+  [
+    ["library", 100, 72], ["science", 100, 68], ["residence", 100, 74], ["commons", 100, 74]
+  ].forEach(([building, totalItems, correctlySorted]) => state.audits.push({ building, totalItems, correctlySorted, note: "Sample audit", at: new Date().toISOString() }));
+  state.actions = [
+    { id: "water", title: "Inspect the library’s overnight water use", category: "water", building: "Main library", detail: "Facilities check", estimate: "~3,200 L / week", potentialEnergy: 0, potentialWater: 3200, potentialWaste: 0, completed: false },
+    { id: "energy", title: "Switch off idle lab equipment after 9 PM", category: "energy", building: "Science block", detail: "Energy action", estimate: "~45 kWh / day", potentialEnergy: 45, potentialWater: 0, potentialWaste: 0, completed: false },
+    { id: "waste", title: "Refresh recycling labels in the commons", category: "waste", building: "Student commons", detail: "Waste action", estimate: "~18 kg / week", potentialEnergy: 0, potentialWater: 0, potentialWaste: 18, completed: false }
+  ];
+  return state;
+}
+
+function readLocalStore() {
+  if (memoryStore) return memoryStore;
+  try {
+    const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && Array.isArray(parsed.readings) && Array.isArray(parsed.actions)) return parsed;
+    }
+  } catch { /* file previews can restrict storage; keep this session usable in memory */ }
+  memoryStore = createLocalSeed();
+  writeLocalStore(memoryStore);
+  return memoryStore;
+}
+
+function writeLocalStore(state) {
+  memoryStore = state;
+  try { localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state)); } catch { /* use in-memory state for this browser session */ }
+}
+
+function median(values) {
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
+function localDashboard(state, selected) {
+  if (selected !== "all" && !LOCAL_BUILDINGS[selected]) throw new Error("Unknown building");
+  const metered = selected === "all" ? Object.keys(LOCAL_BUILDINGS).filter((key) => LOCAL_BUILDINGS[key].metered) : (LOCAL_BUILDINGS[selected].metered ? [selected] : []);
+  const auditBuildings = selected === "all" ? Object.keys(LOCAL_BUILDINGS) : [selected];
+  const current = { energy: 0, water: 0 };
+  const targets = { energy: 0, water: 0 };
+  const latest = {};
+  metered.forEach((building) => ["energy", "water"].forEach((metric) => {
+    const row = state.readings.filter((item) => item.building === building && item.metric === metric).sort((a, b) => b.date.localeCompare(a.date))[0];
+    if (!row) return;
+    latest[`${building}:${metric}`] = row;
+    current[metric] += row.value;
+    targets[metric] += LOCAL_BUILDINGS[building][`${metric}Target`];
+  }));
+  const latestAudits = auditBuildings.map((building) => state.audits.filter((item) => item.building === building).sort((a, b) => b.at.localeCompare(a.at))[0]).filter(Boolean);
+  const totalItems = latestAudits.reduce((sum, item) => sum + item.totalItems, 0);
+  const correctItems = latestAudits.reduce((sum, item) => sum + item.correctlySorted, 0);
+  const wasteSorted = totalItems ? Math.round(100 * correctItems / totalItems) : 0;
+  const energyScore = current.energy ? Math.max(0, Math.min(100, Math.round(100 * targets.energy / current.energy))) : 0;
+  const waterScore = current.water ? Math.max(0, Math.min(100, Math.round(100 * targets.water / current.water))) : 0;
+  const wasteScore = wasteSorted ? Math.max(0, Math.min(100, Math.round(100 * wasteSorted / 87))) : 0;
+  const score = Math.round((energyScore + waterScore + wasteScore) / 3);
+
+  const week = Array.from({ length: 7 }, (_, index) => localDate(index - 6));
+  const history = {};
+  ["energy", "water"].forEach((metric) => {
+    history[metric] = Object.fromEntries(week.map((day) => [day, state.readings.filter((item) => item.metric === metric && metered.includes(item.building) && item.date === day).reduce((sum, item) => sum + item.value, 0)]));
+  });
+  const weeklyEnergy = week.map((day) => ({ date: day, label: new Date(`${day}T12:00:00`).toLocaleDateString("en-US", { weekday: "short" }), value: Math.round(history.energy[day]) }));
+  const change = (metric) => {
+    const prior = week.slice(0, 6).map((day) => history[metric][day]).filter((value) => value > 0);
+    const average = prior.length ? prior.reduce((sum, value) => sum + value, 0) / prior.length : 0;
+    return average ? Math.round((current[metric] - average) / average * 1000) / 10 : 0;
+  };
+
+  const insights = [];
+  const insightBuildings = selected === "all" ? Object.keys(LOCAL_BUILDINGS) : [selected];
+  insightBuildings.forEach((building) => {
+    if (!LOCAL_BUILDINGS[building].metered) return;
+    ["energy", "water"].forEach((metric) => {
+      const row = latest[`${building}:${metric}`];
+      if (!row) return;
+      const prior = state.readings.filter((item) => item.building === building && item.metric === metric && item.date < row.date).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 7).map((item) => item.value);
+      if (prior.length < 3) return;
+      const delta = (row.value - median(prior)) / median(prior);
+      if (delta <= (metric === "water" ? .20 : .15)) return;
+      const water = metric === "water";
+      insights.push({
+        id: `anomaly-${building}-${metric}`, category: metric, building: LOCAL_BUILDINGS[building].name,
+        title: water ? "Unusual water use detected" : "Energy use is above its usual level",
+        description: `Today's reading is ${Math.round(delta * 100)}% above this building’s recent median. ${water ? "Check for a running fixture or leak." : "Review after-hours equipment use."}`,
+        severity: delta >= .23 ? "high" : "medium", severityLabel: delta >= .23 ? "High priority" : "Review",
+        potential: water ? "~3,200 L / week" : "~45 kWh / day", actionId: water ? "water" : "energy", kind: "anomaly"
+      });
+    });
+  });
+  if (totalItems && wasteSorted < 78) insights.push({
+    id: "waste-audit-opportunity", category: "waste", building: "Campus waste audits", title: "Recycling contamination can be reduced",
+    description: `Recent audits show ${100 - wasteSorted}% of sampled items were placed in the wrong stream. Clearer bin labels may help.`,
+    severity: "opportunity", severityLabel: "Opportunity", potential: "~18 kg / week", actionId: "waste", kind: "audit"
+  });
+  state.reports.filter((report) => report.status === "open").slice().reverse().forEach((report) => insights.push({
+    id: `report-${report.id}`, category: report.type.toLowerCase(), building: LOCAL_BUILDINGS[report.building].name,
+    title: "New campus report received", description: report.description, severity: "report", severityLabel: "Student report",
+    potential: "Queued for review", actionId: null, kind: "report"
+  }));
+  const filteredInsights = selected === "all" ? insights : insights.filter((item) => item.building === LOCAL_BUILDINGS[selected].name || (item.category === "waste" && item.building === "Campus waste audits"));
+  const priority = { high: 0, medium: 1, opportunity: 2, report: 3 };
+  filteredInsights.sort((a, b) => (priority[a.severity] ?? 4) - (priority[b.severity] ?? 4));
+  const completed = state.actions.filter((item) => item.completed);
+  const impact = {
+    energy: completed.reduce((sum, item) => sum + item.potentialEnergy, 0),
+    water: completed.reduce((sum, item) => sum + item.potentialWater, 0),
+    waste: completed.reduce((sum, item) => sum + item.potentialWaste, 0),
+    completed: completed.length,
+    goalProgress: Math.min(100, Math.round(completed.length / 5 * 100))
+  };
+  return {
+    storage: "browser", building: selected,
+    buildingName: selected === "all" ? "All buildings" : LOCAL_BUILDINGS[selected].name,
+    metrics: { score, energy: Math.round(current.energy), water: Math.round(current.water), wasteSorted, energyScore, waterScore, wasteScore, energyChange: change("energy"), waterChange: change("water") },
+    weeklyEnergy, weeklyEnergyTotal: weeklyEnergy.reduce((sum, item) => sum + item.value, 0),
+    insights: filteredInsights.slice(0, 8), actions: state.actions, impact,
+    sourceCounts: { energyReadings: state.readings.filter((item) => item.metric === "energy").length, waterReadings: state.readings.filter((item) => item.metric === "water").length, wasteAudits: state.audits.length, reports: state.reports.length }
+  };
+}
+
+function localApi(path, options = {}) {
+  const method = (options.method || "GET").toUpperCase();
+  if (method === "GET" && path === "/api/health") return { status: "ok", app: "Green Campus AI", storage: "browser" };
+  if (method === "GET" && path.startsWith("/api/dashboard")) {
+    const query = path.split("?")[1] || "";
+    const selected = new URLSearchParams(query).get("building") || "all";
+    return localDashboard(readLocalStore(), selected);
+  }
+  if (method !== "POST") throw new Error("Unsupported local request.");
+  const state = readLocalStore();
+  let data;
+  try { data = JSON.parse(options.body || "{}"); } catch { throw new Error("Invalid form data."); }
+  if (path === "/api/reports") {
+    const type = String(data.type || "");
+    const description = String(data.description || "").trim();
+    if (!["Energy", "Water", "Waste"].includes(type)) throw new Error("Choose Energy, Water, or Waste for the issue type.");
+    if (!LOCAL_BUILDINGS[data.building]) throw new Error("Choose a valid campus building.");
+    if (description.length < 5 || description.length > 500) throw new Error("Description must be between 5 and 500 characters.");
+    state.reports.push({ id: state.nextReportId++, type, building: data.building, description, status: "open", at: new Date().toISOString() });
+    writeLocalStore(state);
+    return { ok: true };
+  }
+  if (path === "/api/readings") {
+    const metric = String(data.metric || "");
+    const value = Number(data.value);
+    if (!["energy", "water"].includes(metric)) throw new Error("Choose Energy or Water for this reading.");
+    if (!LOCAL_BUILDINGS[data.building]?.metered) throw new Error("Choose a building with an energy or water meter.");
+    if (!Number.isFinite(value) || value <= 0 || value > (metric === "energy" ? 100000 : 1000000)) throw new Error("Enter a positive reading within the allowed range.");
+    const day = localDate();
+    const index = state.readings.findIndex((item) => item.building === data.building && item.metric === metric && item.date === day);
+    const item = { building: data.building, metric, date: day, value };
+    if (index === -1) state.readings.push(item); else state.readings[index] = item;
+    writeLocalStore(state);
+    return { ok: true };
+  }
+  if (path === "/api/waste-audits") {
+    const totalItems = Number(data.totalItems);
+    const correctlySorted = Number(data.correctlySorted);
+    if (!LOCAL_BUILDINGS[data.building]) throw new Error("Choose a valid campus building.");
+    if (!Number.isInteger(totalItems) || totalItems < 1 || totalItems > 10000) throw new Error("Total items must be between 1 and 10,000.");
+    if (!Number.isInteger(correctlySorted) || correctlySorted < 0 || correctlySorted > totalItems) throw new Error("Correctly sorted items must be between 0 and the total.");
+    state.audits.push({ building: data.building, totalItems, correctlySorted, note: String(data.note || "").slice(0, 300), at: new Date().toISOString() });
+    writeLocalStore(state);
+    return { ok: true };
+  }
+  const match = path.match(/^\/api\/actions\/([^/]+)\/complete$/);
+  if (match) {
+    const action = state.actions.find((item) => item.id === decodeURIComponent(match[1]));
+    if (!action) throw new Error("Action not found.");
+    action.completed = true;
+    writeLocalStore(state);
+    return { ok: true };
+  }
+  throw new Error("Local route not found.");
+}
+
+async function api(path, options = {}) {
+  if (location.protocol === "file:") return localApi(path, options);
+  let response;
+  try {
+    response = await fetch(path, {
+      ...options,
+      headers: { "Content-Type": "application/json", ...(options.headers || {}) }
+    });
+  } catch (error) {
+    if (location.hostname === "127.0.0.1" || location.hostname === "localhost") return localApi(path, options);
+    throw error;
+  }
+  let payload;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new Error("The server returned an unreadable response.");
+  }
+  if (!response.ok) throw new Error(payload.error || `Request failed (${response.status}).`);
+  return payload;
+}
+
+function setConnection(mode) {
+  const status = $("#connectionStatus");
+  const connected = mode !== false;
+  const label = mode === "browser" ? "Browser storage" : connected ? "SQLite connected" : "Server unavailable";
+  status.innerHTML = `<i></i> ${label}`;
+  status.classList.toggle("offline", !connected);
+}
+
+function setTrend(containerId, change, unit = "%") {
+  const container = document.getElementById(containerId);
+  const pill = container.querySelector(".trend-pill");
+  const comparison = container.querySelector(".compare-text");
+  if (!change && change !== 0) {
+    pill.textContent = "—";
+    pill.className = "trend-pill";
+    comparison.textContent = "waiting for readings";
+    return;
+  }
+  const isDown = change < 0;
+  const amount = Math.abs(change);
+  pill.textContent = `${isDown ? "↓" : change > 0 ? "↑" : "→"} ${amount}${unit}`;
+  pill.className = `trend-pill ${isDown ? "positive" : change > 0 ? "warning" : "positive"}`;
+  comparison.textContent = "vs prior 6 days";
+}
+
+function renderMetrics(data) {
+  const metrics = data.metrics;
+  $("#scoreValue").textContent = metrics.score;
+  $("#ringScore").textContent = metrics.score;
+  $("#scoreMeter").style.width = `${metrics.score}%`;
+  $(".ring-value").style.strokeDashoffset = `${257.6 * (1 - metrics.score / 100)}`;
+  $(".score-card .metric-label").textContent = data.building === "all" ? "Sustainability score" : `${data.buildingName} score`;
+  $("#energyValue").textContent = numberFormat.format(metrics.energy);
+  $("#waterValue").textContent = numberFormat.format(metrics.water);
+  $("#wasteValue").textContent = metrics.wasteSorted;
+  $("#energyScore").textContent = metrics.energyScore;
+  $("#waterScore").textContent = metrics.waterScore;
+  $("#wasteScore").textContent = metrics.wasteScore;
+  const categoryWidths = [metrics.energyScore, metrics.waterScore, metrics.wasteScore];
+  document.querySelectorAll(".category-track i").forEach((bar, index) => { bar.style.width = `${categoryWidths[index]}%`; });
+  setTrend("energyTrend", metrics.energyChange);
+  setTrend("waterTrend", metrics.waterChange);
+  const wasteTrend = $("#wasteTrend");
+  wasteTrend.querySelector(".trend-pill").textContent = `${metrics.wasteSorted}%`;
+  wasteTrend.querySelector(".compare-text").textContent = "correct in latest audits";
+}
+
+function renderChart(rows, total) {
+  const values = rows.map((item) => item.value);
+  const topValue = Math.max(500, Math.ceil(Math.max(...values, 1) / 500) * 500);
+  const bottom = 172;
+  const top = 12;
+  const points = values.map((value, index) => ({
+    x: rows.length <= 1 ? 350 : index * (700 / (rows.length - 1)),
+    y: bottom - (value / topValue) * (bottom - top)
+  }));
+  const line = points.map((point, index) => `${index === 0 ? "M" : "L"}${point.x.toFixed(1)} ${point.y.toFixed(1)}`).join(" ");
+  const area = points.length ? `${line} L${points.at(-1).x.toFixed(1)} ${bottom} L${points[0].x.toFixed(1)} ${bottom} Z` : "";
+  $("#chartLine").setAttribute("d", line);
+  $("#chartArea").setAttribute("d", area);
+  const pointsGroup = $("#chartPoints");
+  pointsGroup.replaceChildren();
+  points.forEach((point, index) => {
+    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    circle.setAttribute("cx", point.x);
+    circle.setAttribute("cy", point.y);
+    circle.setAttribute("r", index === points.length - 1 ? "5" : "3.5");
+    circle.setAttribute("class", index === points.length - 1 ? "chart-point active-point" : "chart-point");
+    pointsGroup.append(circle);
+  });
+  const axis = document.querySelector(".y-labels");
+  axis.replaceChildren();
+  for (let index = 4; index >= 0; index -= 1) {
+    const label = document.createElement("span");
+    label.textContent = numberFormat.format(Math.round(topValue * index / 4));
+    axis.append(label);
+  }
+  const xLabels = $(".x-labels");
+  xLabels.replaceChildren();
+  rows.forEach((item) => {
+    const label = document.createElement("span");
+    label.textContent = item.label;
+    xLabels.append(label);
+  });
+  $("#chartTotal").innerHTML = `${numberFormat.format(total)} <small>kWh</small>`;
+  const peak = rows.reduce((max, row) => row.value > max.value ? row : max, rows[0] || { value: 0, label: "—" });
+  document.querySelector(".chart-footer > span:last-child").innerHTML = `Peak use: <strong>${numberFormat.format(peak.value)} kWh</strong> on ${peak.label}`;
+}
+
+function categoryIcon(category) {
+  return category === "energy" ? "ϟ" : category === "water" ? "≈" : "♲";
+}
+
+function categoryClass(category) {
+  return ["energy", "water", "waste"].includes(category) ? category : "water";
+}
+
+function renderInsights(insights) {
+  const grid = $("#insightGrid");
+  grid.replaceChildren();
+  const count = insights.length;
+  const tag = $(".insights-panel .tag-lavender");
+  tag.innerHTML = `<i>✳</i> ${count} ${count === 1 ? "insight" : "insights"}`;
+  if (!count) {
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    empty.textContent = "No new patterns found. Add readings or submit a report to refresh the analysis.";
+    grid.append(empty);
+    return;
+  }
+
+  insights.forEach((insight) => {
+    const card = document.createElement("article");
+    card.className = `insight-card insight-${categoryClass(insight.category)}`;
+    const top = document.createElement("div");
+    top.className = "insight-card-top";
+    const icon = document.createElement("span");
+    icon.className = "insight-icon";
+    icon.textContent = categoryIcon(insight.category);
+    const severity = document.createElement("span");
+    const severityClass = insight.severity === "high" ? "severity-high" : insight.severity === "opportunity" ? "severity-low" : "severity-medium";
+    severity.className = `severity ${severityClass}`;
+    const severityDot = document.createElement("i");
+    severity.append(severityDot, document.createTextNode(insight.severityLabel));
+    top.append(icon, severity);
+
+    const category = document.createElement("span");
+    category.className = "insight-category";
+    category.textContent = `${insight.category.toUpperCase()} · ${insight.building.toUpperCase()}`;
+    const title = document.createElement("h3");
+    title.textContent = insight.title;
+    const description = document.createElement("p");
+    description.textContent = insight.description;
+    const impact = document.createElement("div");
+    impact.className = "insight-impact";
+    const impactLabel = document.createElement("span");
+    impactLabel.textContent = insight.kind === "report" ? "Report status" : "Potential impact";
+    const impactValue = document.createElement("strong");
+    impactValue.textContent = insight.potential;
+    impact.append(impactLabel, impactValue);
+    card.append(top, category, title, description, impact);
+
+    if (insight.actionId) {
+      const actionButton = document.createElement("button");
+      actionButton.className = "insight-action";
+      actionButton.type = "button";
+      actionButton.append(document.createTextNode("See suggested action"));
+      const arrow = document.createElement("span");
+      arrow.textContent = "→";
+      actionButton.append(arrow);
+      actionButton.addEventListener("click", () => highlightAction(insight.actionId));
+      card.append(actionButton);
+    }
+    grid.append(card);
+  });
+}
+
+function renderActions(actions) {
+  const list = $("#actionList");
+  list.replaceChildren();
+  actions.forEach((action) => {
+    const row = document.createElement("div");
+    row.className = `action-row${action.completed ? " completed" : ""}`;
+    row.dataset.actionRow = action.id;
+    const icon = document.createElement("span");
+    icon.className = `action-icon ${categoryClass(action.category)}`;
+    icon.textContent = action.completed ? "✓" : categoryIcon(action.category);
+    const copy = document.createElement("div");
+    copy.className = "action-copy";
+    const title = document.createElement("strong");
+    title.textContent = action.title;
+    const meta = document.createElement("span");
+    meta.textContent = `${action.detail} · ${action.building}`;
+    const estimate = document.createElement("em");
+    estimate.textContent = `· ${action.estimate} potential`;
+    meta.append(estimate);
+    copy.append(title, meta);
+    const button = document.createElement("button");
+    button.className = "action-button";
+    button.type = "button";
+    button.textContent = action.completed ? "Logged ✓" : "Mark done";
+    button.disabled = action.completed;
+    button.addEventListener("click", () => completeAction(action.id));
+    row.append(icon, copy, button);
+    list.append(row);
+  });
+  const open = actions.filter((action) => !action.completed).length;
+  $("#openCount").textContent = `${open} ${open === 1 ? "open" : "open"}`;
+}
+
+function renderImpact(impact) {
+  $("#savedEnergy").innerHTML = `${numberFormat.format(impact.energy)} <small>kWh</small>`;
+  $("#savedWater").innerHTML = `${numberFormat.format(impact.water)} <small>L</small>`;
+  $("#savedWaste").innerHTML = `${numberFormat.format(impact.waste)} <small>kg</small>`;
+  $("#goalPercent").textContent = `${impact.goalProgress}%`;
+  $("#goalBar").style.width = `${impact.goalProgress}%`;
+  if (impact.completed) {
+    $("#impactHeadline").textContent = `${impact.completed} campus ${impact.completed === 1 ? "action" : "actions"} logged.`;
+    $("#impactSubline").textContent = "Estimated potential from completed actions; confirm outcomes with campus readings.";
+  } else {
+    $("#impactHeadline").textContent = "A greener campus starts with us.";
+    $("#impactSubline").textContent = "Complete an action to add to this month’s estimated impact.";
+  }
+}
+
+function renderSourceCounts(counts) {
+  $("#energyRecords").textContent = counts.energyReadings;
+  $("#waterRecords").textContent = counts.waterReadings;
+  $("#wasteRecords").textContent = counts.wasteAudits;
+  $("#reportRecords").textContent = counts.reports;
+}
+
+function renderDashboard(data) {
+  currentDashboard = data;
+  renderMetrics(data);
+  renderChart(data.weeklyEnergy, data.weeklyEnergyTotal);
+  renderInsights(data.insights);
+  renderActions(data.actions);
+  renderImpact(data.impact);
+  renderSourceCounts(data.sourceCounts);
+  setConnection(data.storage === "browser" ? "browser" : "server");
+}
+
+async function loadDashboard() {
+  try {
+    const building = $("#buildingSelect").value;
+    const data = await api(`/api/dashboard?building=${encodeURIComponent(building)}`);
+    renderDashboard(data);
+  } catch (error) {
+    setConnection(false);
+    showToast(error.message || "Could not connect to Green Campus AI. Start the local server and retry.");
+  }
+}
+
+function openModal(id, focusSelector) {
+  const modal = document.getElementById(id);
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  window.setTimeout(() => document.querySelector(focusSelector)?.focus(), 20);
+}
+
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+async function submitForm(form, endpoint, successMessage) {
+  const button = form.querySelector("button[type='submit']");
+  button.disabled = true;
+  try {
+    await api(endpoint, { method: "POST", body: JSON.stringify(form.payload()) });
+    form.reset();
+    await loadDashboard();
+    return successMessage;
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function completeAction(actionId) {
+  try {
+    await api(`/api/actions/${encodeURIComponent(actionId)}/complete`, { method: "POST", body: "{}" });
+    await loadDashboard();
+    showToast("Action saved. Its estimated impact is now included in the dashboard.");
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+function highlightAction(actionId) {
+  window.location.href = `actions.html?highlight=${encodeURIComponent(actionId)}`;
+}
+
+function updateEntryFields() {
+  const type = $("#entryType").value;
+  const waste = type === "waste";
+  $("#readingField").hidden = waste;
+  $("#readingValue").required = !waste;
+  $("#auditFields").hidden = !waste;
+  $("#auditTotal").required = waste;
+  $("#auditCorrect").required = waste;
+  $("#readingUnit").textContent = type === "water" ? "(L)" : "(kWh)";
+  const commonsOption = $("#entryBuilding option[value='commons']");
+  commonsOption.disabled = !waste;
+  if (!waste && $("#entryBuilding").value === "commons") $("#entryBuilding").value = "library";
+}
+
+$(".eyebrow").lastChild.textContent = ` ${dateFormat.format(new Date()).toUpperCase()}`;
+
+$("#buildingSelect").addEventListener("change", loadDashboard);
+$("#reportButton").addEventListener("click", () => openModal("reportModal", "#issueType"));
+$("#sidebarReport").addEventListener("click", () => openModal("reportModal", "#issueType"));
+$("#closeModal").addEventListener("click", () => closeModal("reportModal"));
+$("#closeEntryModal").addEventListener("click", () => closeModal("entryModal"));
+$("#readingButton").addEventListener("click", () => {
+  $("#entryType").value = "energy";
+  updateEntryFields();
+  openModal("entryModal", "#entryType");
+});
+$("#auditButton").addEventListener("click", () => {
+  $("#entryType").value = "waste";
+  updateEntryFields();
+  openModal("entryModal", "#entryType");
+});
+$("#entryType").addEventListener("change", updateEntryFields);
+$("#allInsights").addEventListener("click", loadDashboard);
+$("#scoreMethod").addEventListener("click", () => showToast("Each category is scored against its campus benchmark; the overall score is the equally weighted average."));
+$("#notificationsButton").addEventListener("click", () => { window.location.href = "insights.html"; });
+document.querySelectorAll(".insight-action[data-action]").forEach((button) => button.addEventListener("click", () => highlightAction(button.dataset.action)));
+document.querySelectorAll("[data-scroll]").forEach((button) => button.addEventListener("click", () => {
+  document.getElementById(button.dataset.scroll)?.scrollIntoView({ behavior: "smooth", block: "start" });
+}));
+document.querySelectorAll(".nav-link").forEach((link) => link.addEventListener("click", () => {
+  document.querySelectorAll(".nav-link").forEach((item) => item.classList.remove("active"));
+  link.classList.add("active");
+}));
+modalIds.forEach((id) => {
+  const modal = document.getElementById(id);
+  modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(id); });
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") modalIds.forEach((id) => {
+    if (document.getElementById(id).classList.contains("open")) closeModal(id);
+  });
+});
+
+$("#reportForm").payload = function payload() {
+  return {
+    type: $("#issueType").value,
+    building: $("#issueBuilding").value,
+    description: $("#issueDescription").value.trim()
+  };
+};
+$("#reportForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    const message = await submitForm(event.currentTarget, "/api/reports", "Report saved.");
+    closeModal("reportModal");
+    showToast(message);
+    $("#insights").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (error) {
+    showToast(error.message);
+  }
+});
+
+$("#entryForm").payload = function payload() {
+  const type = $("#entryType").value;
+  if (type === "waste") {
+    return {
+      building: $("#entryBuilding").value,
+      totalItems: Number($("#auditTotal").value),
+      correctlySorted: Number($("#auditCorrect").value),
+      note: $("#auditNote").value.trim()
+    };
+  }
+  return { metric: type, building: $("#entryBuilding").value, value: Number($("#readingValue").value) };
+};
+$("#entryForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const type = $("#entryType").value;
+  const endpoint = type === "waste" ? "/api/waste-audits" : "/api/readings";
+  try {
+    const message = await submitForm(event.currentTarget, endpoint, type === "waste" ? "Waste audit saved and the dashboard has been updated." : "Daily reading saved and the analysis refreshed.");
+    closeModal("entryModal");
+    showToast(message);
+  } catch (error) {
+    showToast(error.message);
+  }
+});
+
+updateEntryFields();
+loadDashboard();
+
+</script>
+</body>
+</html>

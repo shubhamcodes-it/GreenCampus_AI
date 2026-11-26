@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2d22">
+  <meta name="description" content="Create a Green Campus AI account and join your campus sustainability workspace.">
+  <title>Create account · Green Campus AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page" data-auth-page="signup">
+  <main class="auth-layout">
+    <section class="auth-story" aria-label="About Green Campus AI">
+      <a class="auth-brand" href="index.html" aria-label="Green Campus AI home">
+        <span class="auth-brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M25.9 5.1C16.4 5.5 8 8.9 7 17c-.5 4.1 2.4 7.1 6.5 6.7 8.1-.8 11.5-9.3 12.4-18.6ZM7 27c2.9-6.8 7.4-11.1 14-14"/></svg></span>
+        <span><strong>green campus</strong><small>AI sustainability</small></span>
+      </a>
+      <div class="story-copy">
+        <span class="story-kicker"><i></i> NORTHVIEW UNIVERSITY</span>
+        <h1>Make your mark.<br><em>Keep it green.</em></h1>
+        <p>Join students and campus teams turning everyday observations into lasting environmental impact.</p>
+      </div>
+      <div class="story-visual" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="orbit-center"><span class="orbit-sun">✳</span><svg viewBox="0 0 120 120"><path d="M90 25C58 25 31 40 28 65c-2 17 10 28 26 25 25-4 34-34 36-65ZM29 91c11-25 28-41 52-52"/></svg></div>
+        <span class="orbit-label label-energy"><b>ϟ</b> ENERGY</span><span class="orbit-label label-water"><b>≈</b> WATER</span><span class="orbit-label label-waste"><b>♲</b> WASTE</span>
+      </div>
+      <div class="story-foot"><span>✳</span><p>Small steps, real momentum.<br><strong>Start with one today.</strong></p><div class="story-foot-rule"></div><small>BUILT FOR A CAMPUS THAT CARES</small></div>
+    </section>
+
+    <section class="auth-form-side">
+      <a class="mobile-brand" href="index.html"><span class="auth-brand-mark" aria-hidden="true">✳</span><strong>green campus</strong></a>
+      <div class="auth-form-wrap signup-wrap">
+        <div class="auth-heading">
+          <span class="auth-eyebrow">JOIN THE CAMPUS WORKSPACE</span>
+          <h2>Create your account</h2>
+          <p>One account to follow insights and track your impact.</p>
+        </div>
+        <div class="auth-error" id="authError" role="alert" hidden></div>
+        <form class="auth-form" id="signupForm" novalidate>
+          <label class="field-label" for="name">Full name</label>
+          <div class="input-wrap"><span class="input-icon" aria-hidden="true">◉</span><input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required minlength="2" maxlength="80"></div>
+
+          <label class="field-label" for="email">Email address</label>
+          <div class="input-wrap"><span class="input-icon" aria-hidden="true">✉</span><input id="email" name="email" type="email" autocomplete="email" placeholder="you@northview.edu" required maxlength="254"></div>
+
+          <label class="field-label" for="password">Create password</label>
+          <div class="input-wrap"><span class="input-icon" aria-hidden="true">⌑</span><input id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 10 characters" required minlength="10" maxlength="128"><button class="password-toggle" type="button" aria-label="Show password" data-password-toggle="password">Show</button></div>
+          <div class="password-strength" id="passwordStrength" aria-live="polite"><div><i></i><i></i><i></i><i></i></div><span>Use 10+ characters for a stronger password</span></div>
+
+          <label class="field-label" for="confirmPassword">Confirm password</label>
+          <div class="input-wrap"><span class="input-icon" aria-hidden="true">⌑</span><input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Enter your password again" required minlength="10" maxlength="128"><button class="password-toggle" type="button" aria-label="Show confirmation password" data-password-toggle="confirmPassword">Show</button></div>
+
+          <label class="check-row terms-row"><input type="checkbox" name="terms" required><span class="check-box" aria-hidden="true"></span><span>I agree to use this workspace responsibly.</span></label>
+          <button class="auth-submit" type="submit"><span>Create account</span><b aria-hidden="true">→</b></button>
+          <p class="auth-note"><span>♧</span> Your password is securely hashed on this local server.</p>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="login.html">Sign in <span aria-hidden="true">→</span></a></p>
+        <a class="back-link" href="index.html">← Back to campus overview</a>
+      </div>
+      <footer class="auth-footer"><span>© 2026 Green Campus AI</span><span><i></i> Local campus workspace</span></footer>
+    </section>
+  </main>
+  <script src="js/auth.js"></script>
+</body>
+</html>

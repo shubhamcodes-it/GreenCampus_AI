@@ -1,0 +1,13 @@
+# Runtime database and SQLite sidecar files
+data/*.sqlite3
+data/*.sqlite3-*
+data/*.db
+data/*.db-*
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# OS files
+.DS_Store
+Thumbs.db

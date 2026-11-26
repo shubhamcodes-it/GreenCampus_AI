@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f4">
+  <title>Green Campus AI — Sustainability dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Green Campus AI home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M25.9 5.1C16.4 5.5 8 8.9 7 17c-.5 4.1 2.4 7.1 6.5 6.7 8.1-.8 11.5-9.3 12.4-18.6ZM7 27c2.9-6.8 7.4-11.1 14-14"/></svg>
+        </span>
+        <span class="brand-copy"><strong>green campus</strong><small>AI sustainability</small></span>
+      </a>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview" data-nav="overview"><span class="nav-icon">◫</span> Overview</a>
+        <a class="nav-link" href="resources.html" data-nav="resources"><span class="nav-icon">◉</span> Resource dashboard</a>
+        <a class="nav-link" href="insights.html" data-nav="insights"><span class="nav-icon">⌁</span> AI insights <span class="nav-count">3</span></a>
+        <a class="nav-link" href="actions.html" data-nav="actions"><span class="nav-icon">✓</span> Student actions</a>
+        <a class="nav-link" href="impact.html" data-nav="impact"><span class="nav-icon">↗</span> Impact</a>
+      </nav>
+
+      <div class="sidebar-campus">
+        <span class="campus-dot"></span>
+        <span><strong>Northview University</strong><small>Campus workspace</small></span>
+        <span class="chevron">⌄</span>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-help">
+          <span class="help-icon">✳</span>
+          <strong>Small actions add up.</strong>
+          <p>Every report helps make campus a little greener.</p>
+          <button class="text-button" id="sidebarReport">Report an issue <span>↗</span></button>
+        </div>
+        <div class="profile-row">
+          <div class="avatar">JD</div>
+          <div><strong>Jordan Davis</strong><small>Student volunteer</small></div>
+          <span class="more-ornament" aria-hidden="true">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong>Overview</strong></div>
+        <div class="topbar-right">
+          <span class="live-status" id="connectionStatus"><i></i> Connecting…</span>
+          <button class="icon-button" id="notificationsButton" aria-label="Jump to insights">♧<b></b></button>
+          <a class="auth-entry" data-auth-entry href="login.html">Sign in</a>
+          <div class="top-avatar">JD</div>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-leaf">✳</span> MONDAY, NOVEMBER 25, 2026</p>
+            <h1>Campus overview<span class="heading-period">.</span></h1>
+            <p class="heading-subtitle">Here’s how your campus is doing today.</p>
+          </div>
+          <div class="heading-actions">
+            <label class="select-wrap">
+              <span class="sr-only">Select campus building</span>
+              <select id="buildingSelect" aria-label="Select campus building">
+                <option value="all">All buildings</option>
+                <option value="library">Main library</option>
+                <option value="science">Science block</option>
+                <option value="residence">Residence hall</option>
+              </select>
+            </label>
+            <button class="button button-primary" id="reportButton"><span>＋</span> Report an issue</button>
+          </div>
+        </section>
+
+        <section class="metric-grid" aria-label="Today's sustainability metrics">
+          <article class="metric-card score-card">
+            <div class="metric-top"><span class="metric-label">Sustainability score</span><span class="metric-icon icon-score">✳</span></div>
+            <div class="score-line"><strong id="scoreValue">78</strong><span class="score-outof">/100</span><span class="trend-pill positive">↑ 6 pts</span></div>
+            <div class="score-meter"><span id="scoreMeter" style="width:78%"></span></div>
+            <p class="metric-foot">Equal-weighted benchmark score</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-label">Energy used today</span><span class="metric-icon icon-energy">ϟ</span></div>
+            <div class="metric-value"><strong id="energyValue">1,284</strong><span>kWh</span></div>
+            <div class="metric-bottom" id="energyTrend"><span class="trend-pill positive">—</span><span class="compare-text">vs prior 6 days</span></div>
+            <div class="mini-bars energy-spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-label">Water used today</span><span class="metric-icon icon-water">≈</span></div>
+            <div class="metric-value"><strong id="waterValue">18,620</strong><span>L</span></div>
+            <div class="metric-bottom" id="waterTrend"><span class="trend-pill warning">—</span><span class="compare-text">vs prior 6 days</span></div>
+            <div class="mini-bars water-spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-label">Waste sorted correctly</span><span class="metric-icon icon-waste">♲</span></div>
+            <div class="metric-value"><strong id="wasteValue">72</strong><span>%</span></div>
+            <div class="metric-bottom" id="wasteTrend"><span class="trend-pill positive">Audit</span><span class="compare-text">latest sample</span></div>
+            <div class="mini-progress"><span style="width:72%"></span></div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel energy-panel">
+            <div class="panel-heading">
+              <div><div class="panel-title-row"><h2>Energy consumption</h2><span class="tag tag-green">On track</span></div><p>Daily electricity use across campus</p></div>
+              <span class="select-small static-period">Last 7 days</span>
+            </div>
+            <div class="chart-summary"><strong id="chartTotal">8,942 <small>kWh</small></strong><span class="chart-change">↓ 8.2% <small>vs. previous week</small></span></div>
+            <div class="chart-wrap">
+              <div class="y-labels"><span>2,000</span><span>1,500</span><span>1,000</span><span>500</span><span>0</span></div>
+              <svg class="energy-chart" viewBox="0 0 700 190" role="img" aria-label="Energy use trend over the last seven days">
+                <defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#34875c" stop-opacity=".20"/><stop offset="100%" stop-color="#34875c" stop-opacity="0"/></linearGradient></defs>
+                <g class="grid-lines"><path d="M0 12H700M0 52H700M0 92H700M0 132H700M0 172H700"/></g>
+                <path class="chart-area" id="chartArea" d="M0 89 C38 84 51 61 100 68 S166 108 200 99 S269 52 300 60 S367 97 400 83 S467 39 500 51 S568 75 600 55 S666 34 700 40 L700 172 L0 172Z"/>
+                <path class="chart-line" id="chartLine" d="M0 89 C38 84 51 61 100 68 S166 108 200 99 S269 52 300 60 S367 97 400 83 S467 39 500 51 S568 75 600 55 S666 34 700 40"/>
+                <g id="chartPoints"><circle class="chart-point" cx="600" cy="55" r="4"/><circle class="chart-point active-point" cx="700" cy="40" r="5"/></g>
+              </svg>
+              <div class="x-labels"><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span><span>Mon</span></div>
+            </div>
+            <div class="chart-footer"><span><i class="legend-dot"></i> Electricity use</span><span>Peak use: <strong>1,760 kWh</strong> on Friday</span></div>
+          </article>
+
+          <article class="panel breakdown-panel">
+            <div class="panel-heading">
+              <div><h2>Campus breakdown</h2><p>Score by sustainability area</p></div>
+              <span class="more-ornament panel-more" aria-hidden="true">···</span>
+            </div>
+            <div class="breakdown-score"><div class="score-ring"><svg viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="41"/><circle class="ring-value" cx="50" cy="50" r="41"/></svg><div><strong id="ringScore">78</strong><small>overall</small></div></div><div><strong class="breakdown-label">Good progress</strong><p class="breakdown-caption">You're 12 points from<br>your campus goal.</p></div></div>
+            <div class="category-list">
+              <div class="category-row"><span class="category-symbol energy-dot">ϟ</span><span class="category-name">Energy</span><strong id="energyScore">82</strong><div class="category-track"><i style="width:82%"></i></div></div>
+              <div class="category-row"><span class="category-symbol water-dot">≈</span><span class="category-name">Water</span><strong id="waterScore">69</strong><div class="category-track"><i style="width:69%"></i></div></div>
+              <div class="category-row"><span class="category-symbol waste-dot">♲</span><span class="category-name">Waste</span><strong id="wasteScore">83</strong><div class="category-track"><i style="width:83%"></i></div></div>
+            </div>
+            <button class="inline-link" id="scoreMethod">How scores are calculated <span>↗</span></button>
+          </article>
+        </section>
+
+        <section class="panel insights-panel" id="insights">
+          <div class="section-heading">
+            <div><div class="panel-title-row"><h2>AI insights</h2><span class="tag tag-lavender"><i>✳</i> 3 new</span></div><p>Patterns worth your attention, prioritized by potential impact.</p></div>
+            <button class="inline-link" id="allInsights">Refresh insights <span>↻</span></button>
+          </div>
+          <div class="insight-grid" id="insightGrid">
+            <article class="insight-card insight-water">
+              <div class="insight-card-top"><span class="insight-icon">≈</span><span class="severity severity-high"><i></i> High priority</span></div>
+              <span class="insight-category">WATER · MAIN LIBRARY</span>
+              <h3>Unusual overnight water use</h3>
+              <p>Flow stayed elevated between 1–4 AM. This may indicate a running fixture or a small leak.</p>
+              <div class="insight-impact"><span>Potential savings</span><strong>~3,200 L <small>/ week</small></strong></div>
+              <button class="insight-action" data-action="water">Review water alert <span>→</span></button>
+            </article>
+            <article class="insight-card insight-energy">
+              <div class="insight-card-top"><span class="insight-icon">ϟ</span><span class="severity severity-medium"><i></i> Medium</span></div>
+              <span class="insight-category">ENERGY · SCIENCE BLOCK</span>
+              <h3>After-hours energy spike</h3>
+              <p>Electricity use was 24% above its usual level after 9 PM on three nights this week.</p>
+              <div class="insight-impact"><span>Potential savings</span><strong>~45 kWh <small>/ day</small></strong></div>
+              <button class="insight-action" data-action="energy">See suggested action <span>→</span></button>
+            </article>
+            <article class="insight-card insight-waste">
+              <div class="insight-card-top"><span class="insight-icon">♲</span><span class="severity severity-low"><i></i> Opportunity</span></div>
+              <span class="insight-category">WASTE · STUDENT COMMONS</span>
+              <h3>Recycling contamination rising</h3>
+              <p>Recent waste audits found food packaging in recycling bins. Clearer labels may help.</p>
+              <div class="insight-impact"><span>Opportunity</span><strong>~18 kg <small>/ week</small></strong></div>
+              <button class="insight-action" data-action="waste">Explore bin audit <span>→</span></button>
+            </article>
+          </div>
+          <div class="demo-note"><span>✳</span> Demo analysis uses sample readings and rules. Connect campus meters and a trained waste classifier for live AI analysis.</div>
+        </section>
+
+        <section class="actions-impact-grid">
+          <article class="panel actions-panel" id="actions">
+            <div class="section-heading compact-heading">
+              <div><div class="panel-title-row"><h2>Recommended actions</h2><span class="action-count" id="openCount">3 open</span></div><p>Small steps with a measurable campus impact.</p></div>
+              <a class="inline-link" href="actions.html">See all <span>→</span></a>
+            </div>
+            <div class="action-list" id="actionList"></div>
+          </article>
+
+          <article class="panel impact-panel" id="impact">
+            <div class="section-heading compact-heading">
+              <div><div class="panel-title-row"><h2>Student impact</h2><span class="tag tag-green">This month</span></div><p>Progress from campus actions</p></div>
+              <span class="more-ornament panel-more" aria-hidden="true">···</span>
+            </div>
+            <div class="impact-highlight"><div class="impact-leaf">✳</div><div><strong id="impactHeadline">A greener campus starts with us.</strong><p id="impactSubline">Complete an action to add to this month's impact.</p></div></div>
+            <div class="impact-stats">
+              <div><span class="impact-stat-icon saved-energy">ϟ</span><strong id="savedEnergy">0 <small>kWh</small></strong><span>Est. energy impact</span></div>
+              <div><span class="impact-stat-icon saved-water">≈</span><strong id="savedWater">0 <small>L</small></strong><span>Est. water impact</span></div>
+              <div><span class="impact-stat-icon saved-waste">♲</span><strong id="savedWaste">0 <small>kg</small></strong><span>Est. waste diverted</span></div>
+            </div>
+            <div class="impact-progress"><div><span>Campus monthly goal</span><strong id="goalPercent">0%</strong></div><div class="goal-track"><i id="goalBar" style="width:0%"></i></div></div>
+            <a class="button button-light full-button" href="actions.html">Find an action <span>→</span></a>
+          </article>
+        </section>
+
+        <section class="data-strip" id="dataSources">
+          <div><span class="data-strip-icon">⌘</span><span><strong>Connected data sources</strong><small>Persistent local app records</small></span></div>
+          <span class="source-chip"><i class="source-green"></i> Energy <b id="energyRecords">—</b></span>
+          <span class="source-chip"><i class="source-blue"></i> Water <b id="waterRecords">—</b></span>
+          <span class="source-chip"><i class="source-orange"></i> Waste audits <b id="wasteRecords">—</b></span>
+          <span class="source-chip"><i class="source-purple"></i> Reports <b id="reportRecords">—</b></span>
+          <div class="source-actions"><button class="source-action" id="readingButton">＋ Add reading</button><button class="source-action" id="auditButton">＋ Waste audit</button></div>
+        </section>
+
+        <footer class="footer"><span>Green Campus AI <span>·</span> Hackathon prototype</span><span>Transparent insights. Measurable action.</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="reportModal" aria-hidden="true">
+    <section class="report-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-top"><div class="modal-icon">＋</div><button class="modal-close" id="closeModal" aria-label="Close">×</button></div>
+      <h2 id="modalTitle">Report a campus issue</h2>
+      <p class="modal-copy">Help the facilities team investigate a sustainability issue.</p>
+      <form id="reportForm">
+        <label>Issue type<select id="issueType" required><option value="Water">Water leak or unusual use</option><option value="Energy">Energy waste</option><option value="Waste">Waste sorting problem</option></select></label>
+        <label>Building<select id="issueBuilding" required><option value="library">Main library</option><option value="science">Science block</option><option value="residence">Residence hall</option><option value="commons">Student commons</option></select></label>
+        <label>What did you notice?<textarea id="issueDescription" rows="3" minlength="5" maxlength="500" placeholder="Add a short description…" required></textarea></label>
+        <button class="button button-primary full-button" type="submit">Submit report <span>→</span></button>
+      </form>
+      <p class="modal-footnote">Reports are saved to this app’s local database.</p>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="entryModal" aria-hidden="true">
+    <section class="report-modal" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
+      <div class="modal-top"><div class="modal-icon">⌁</div><button class="modal-close" id="closeEntryModal" aria-label="Close">×</button></div>
+      <h2 id="entryModalTitle">Add campus data</h2>
+      <p class="modal-copy">Save a daily meter total or record a waste audit.</p>
+      <form id="entryForm">
+        <label>Data type<select id="entryType"><option value="energy">Energy reading</option><option value="water">Water reading</option><option value="waste">Waste audit</option></select></label>
+        <label>Building<select id="entryBuilding"><option value="library">Main library</option><option value="science">Science block</option><option value="residence">Residence hall</option><option value="commons">Student commons</option></select></label>
+        <label id="readingField">Today’s total <span id="readingUnit">(kWh)</span><input id="readingValue" type="number" min="0.1" step="any" placeholder="e.g. 420" required></label>
+        <div id="auditFields" class="audit-fields" hidden>
+          <label>Total items checked<input id="auditTotal" type="number" min="1" max="10000" step="1" placeholder="e.g. 100"></label>
+          <label>Items sorted correctly<input id="auditCorrect" type="number" min="0" step="1" placeholder="e.g. 72"></label>
+          <label>Audit note (optional)<textarea id="auditNote" rows="2" maxlength="300" placeholder="What did the audit find?"></textarea></label>
+        </div>
+        <button class="button button-primary full-button" type="submit">Save campus data <span>→</span></button>
+      </form>
+      <p class="modal-footnote">Records are stored in the local SQLite database.</p>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
