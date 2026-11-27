@@ -15,6 +15,19 @@ const sampleValues = {
 const buildingTargets = { library: { energy: 343, water: 4457 }, science: { energy: 420, water: 4913 }, residence: { energy: 290, water: 3478 } };
 const isLocalHost = location.hostname === "127.0.0.1" || location.hostname === "localhost";
 
+async function cloudAwareFetch(url, options = {}) {
+  if (window.GreenCampusFirebaseConfigured) {
+    const cloud = await window.GreenCampusFirebaseReady;
+    if (!cloud) throw new Error(window.GreenCampusFirebaseErrorText?.(window.GreenCampusFirebaseError) || "Firebase could not start. Check js/firebase-config.js.");
+    try { return await cloud.api(url, options); }
+    catch (error) { throw new Error(cloud.errorText(error)); }
+  }
+  const response = await fetch(url, options);
+  const payload = await response.json();
+  if (!response.ok) throw new Error(payload.error || `Request failed (${response.status}).`);
+  return payload;
+}
+
 function sampleDashboard(selected) {
   const keys = selected === "all" ? Object.keys(buildingTargets) : (buildingTargets[selected] ? [selected] : []);
   const days = Array.from({ length: 7 }, (_, index) => {
@@ -68,6 +81,7 @@ function sampleDashboard(selected) {
 
 async function requestDashboard(building) {
   if (location.protocol === "file:") return sampleDashboard(building);
+  if (window.GreenCampusFirebaseConfigured) return cloudAwareFetch(`/api/dashboard?building=${encodeURIComponent(building)}`, { cache: "no-store" });
   let response;
   try {
     response = await fetch(`/api/dashboard?building=${encodeURIComponent(building)}`, { cache: "no-store" });
@@ -82,7 +96,8 @@ async function requestDashboard(building) {
 
 function setConnection(connected, mode) {
   const element = $("#resourceConnection");
-  element.innerHTML = `<i></i> ${connected ? mode === "browser" ? "Browser storage" : "SQLite connected" : "Server unavailable"}`;
+  const label = mode === "firebase-preview" ? "Firebase preview · sample data" : mode === "firebase" ? "Firebase connected" : mode === "browser" ? "Browser storage" : "SQLite connected";
+  element.innerHTML = `<i></i> ${connected ? label : "Server unavailable"}`;
   element.classList.toggle("offline", !connected);
 }
 
@@ -214,7 +229,10 @@ function renderDashboard(data) {
   const auditDate = waste.latestAuditAt ? new Date(waste.latestAuditAt) : null;
   $("#wasteAuditMeta").textContent = waste.totalItems ? `${numberFormat.format(totalItems)} items checked · latest ${auditDate && !Number.isNaN(auditDate.valueOf()) ? dayFormat.format(auditDate) : "audit date unavailable"}` : hasAudit ? "Audit accuracy is available; item totals will appear after the server refresh." : "No waste audit data for this view yet.";
   $("#snapshotDate").textContent = dateFormat.format(new Date()).toUpperCase();
-  const storageDescription = data.storage === "browser" ? "browser preview data" : "persistent local records";
+  const storageDescription = data.storage === "browser" ? "browser preview data"
+    : data.storage === "firebase" ? "shared Firestore records"
+      : data.storage === "firebase-preview" ? "sample data · sign in to save"
+        : "persistent local records";
   $("#sourceSummary").textContent = `Viewing ${data.buildingName || "campus"} · ${storageDescription}`;
   $("#energyRecords").textContent = data.sourceCounts?.energyReadings ?? "—";
   $("#waterRecords").textContent = data.sourceCounts?.waterReadings ?? "—";
@@ -248,3 +266,4 @@ if (["all", ...Object.keys(buildings)].includes(requestedBuilding)) $("#resource
 $("#resourceBuilding").addEventListener("change", loadDashboard);
 $("#refreshResources").addEventListener("click", loadDashboard);
 loadDashboard();
+

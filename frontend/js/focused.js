@@ -13,6 +13,19 @@ const sampleActions = [
   { id: "waste", title: "Refresh recycling labels in the commons", category: "waste", building: "Student commons", detail: "Waste action", estimate: "~18 kg / week", potentialEnergy: 0, potentialWater: 0, potentialWaste: 18, completed: false }
 ];
 
+async function cloudAwareFetch(url, options = {}) {
+  if (window.GreenCampusFirebaseConfigured) {
+    const cloud = await window.GreenCampusFirebaseReady;
+    if (!cloud) throw new Error(window.GreenCampusFirebaseErrorText?.(window.GreenCampusFirebaseError) || "Firebase could not start. Check js/firebase-config.js.");
+    try { return await cloud.api(url, options); }
+    catch (error) { throw new Error(cloud.errorText(error)); }
+  }
+  const response = await fetch(url, options);
+  const payload = await response.json();
+  if (!response.ok) throw new Error(payload.error || `Request failed (${response.status}).`);
+  return payload;
+}
+
 function localState() {
   try {
     const value = JSON.parse(localStorage.getItem(localKey) || "null");
@@ -46,6 +59,7 @@ function samplePayload(building = "all") {
 
 async function getDashboard(building = "all") {
   if (location.protocol === "file:") return samplePayload(building);
+  if (window.GreenCampusFirebaseConfigured) return cloudAwareFetch(`/api/dashboard?building=${encodeURIComponent(building)}`, { cache: "no-store" });
   let response;
   try {
     response = await fetch(`/api/dashboard?building=${encodeURIComponent(building)}`, { cache: "no-store" });
@@ -66,6 +80,9 @@ async function completeAction(id) {
     localStorage.setItem(localKey, JSON.stringify(state));
   };
   if (location.protocol === "file:") return completeInBrowser();
+  if (window.GreenCampusFirebaseConfigured) return cloudAwareFetch(`/api/actions/${encodeURIComponent(id)}/complete`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: "{}"
+  });
   let response;
   try {
     response = await fetch(`/api/actions/${encodeURIComponent(id)}/complete`, {
@@ -82,7 +99,8 @@ async function completeAction(id) {
 function connection(connected, storage) {
   const status = $("#focusConnection");
   if (!status) return;
-  status.innerHTML = `<i></i> ${connected ? storage === "browser" ? "Browser storage" : "SQLite connected" : "Server unavailable"}`;
+  const label = storage === "firebase-preview" ? "Firebase preview · sample data" : storage === "firebase" ? "Firebase connected" : storage === "browser" ? "Browser storage" : "SQLite connected";
+  status.innerHTML = `<i></i> ${connected ? label : "Server unavailable"}`;
   status.classList.toggle("offline", !connected);
 }
 
@@ -359,3 +377,4 @@ if (pageType === "actions") {
   ["#actionCategory", "#actionState", "#actionBuilding"].forEach((selector) => $(selector).addEventListener("change", loadPage));
 }
 loadPage();
+

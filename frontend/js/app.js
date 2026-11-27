@@ -230,6 +230,11 @@ function localApi(path, options = {}) {
 
 async function api(path, options = {}) {
   if (location.protocol === "file:") return localApi(path, options);
+  if (window.GreenCampusFirebaseConfigured) {
+    const cloud = await window.GreenCampusFirebaseReady;
+    if (!cloud) throw new Error(window.GreenCampusFirebaseErrorText?.(window.GreenCampusFirebaseError) || "Firebase could not start. Check js/firebase-config.js and your internet connection.");
+    return cloud.api(path, options);
+  }
   let response;
   try {
     response = await fetch(path, {
@@ -253,9 +258,16 @@ async function api(path, options = {}) {
 function setConnection(mode) {
   const status = $("#connectionStatus");
   const connected = mode !== false;
-  const label = mode === "browser" ? "Browser storage" : connected ? "SQLite connected" : "Server unavailable";
+  const label = mode === "browser" ? "Browser storage" : mode === "firebase" ? "Firebase connected" : mode === "firebase-preview" ? "Firebase preview · sample data" : connected ? "SQLite connected" : "Server unavailable";
   status.innerHTML = `<i></i> ${label}`;
   status.classList.toggle("offline", !connected);
+  const detail = mode === "firebase" ? "Shared campus records in Cloud Firestore" : mode === "firebase-preview" ? "Sample view · sign in to save campus data" : mode === "browser" ? "Browser preview records" : "Persistent local app records";
+  const dataNote = document.querySelector("#dataSources > div:first-child small");
+  if (dataNote) dataNote.textContent = detail;
+  const reportNote = document.querySelector("#reportModal .modal-footnote");
+  if (reportNote) reportNote.textContent = mode === "firebase" ? "This issue report is private to your account in Firestore." : mode === "firebase-preview" ? "Sign in to save this report to Cloud Firestore." : "Reports are saved to this app’s local database.";
+  const entryNote = document.querySelector("#entryModal .modal-footnote");
+  if (entryNote) entryNote.textContent = mode === "firebase" ? "Campus readings and audits are stored in Cloud Firestore." : mode === "firebase-preview" ? "Sign in to save campus data to Cloud Firestore." : "Records are stored in the local SQLite database.";
 }
 
 function setTrend(containerId, change, unit = "%") {
@@ -470,7 +482,7 @@ function renderDashboard(data) {
   renderActions(data.actions);
   renderImpact(data.impact);
   renderSourceCounts(data.sourceCounts);
-  setConnection(data.storage === "browser" ? "browser" : "server");
+  setConnection(data.storage || "server");
 }
 
 async function loadDashboard() {
@@ -623,3 +635,4 @@ $("#entryForm").addEventListener("submit", async (event) => {
 
 updateEntryFields();
 loadDashboard();
+

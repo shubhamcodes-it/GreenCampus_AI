@@ -144,3 +144,4 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid 
   .signup-wrap .auth-heading { margin-bottom: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+

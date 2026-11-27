@@ -13,3 +13,4 @@ exit /b 1
 start "" "http://127.0.0.1:8765/"
 echo Green Campus AI is open in your browser. Close the minimized server window to stop it.
 endlocal
+

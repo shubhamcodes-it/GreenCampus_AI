@@ -3,6 +3,12 @@
   const initials = (name = "") => name.trim().split(/\s+/).slice(0, 2).map((part) => part[0] || "").join("").toUpperCase() || "GC";
 
   async function request(url, options = {}) {
+    if (window.GreenCampusFirebaseConfigured) {
+      const cloud = await window.GreenCampusFirebaseReady;
+      if (!cloud) throw new Error(window.GreenCampusFirebaseErrorText?.(window.GreenCampusFirebaseError) || "Firebase could not start. Check js/firebase-config.js and your internet connection.");
+      try { return await cloud.api(url, options); }
+      catch (error) { throw new Error(cloud.errorText(error)); }
+    }
     let response;
     try { response = await fetch(url, { credentials: "same-origin", ...options }); }
     catch { throw new Error("Can't reach the local server. Start Green Campus AI, then try again."); }
@@ -165,11 +171,29 @@
     });
     document.getElementById("passwordHelp")?.addEventListener("click", (event) => {
       event.preventDefault();
-      showError("Password reset is not enabled in this local prototype. Ask your campus workspace administrator to reset your account.");
+      if (window.GreenCampusFirebaseConfigured) {
+        (async () => {
+          try {
+            const cloud = await window.GreenCampusFirebaseReady;
+            if (!cloud) throw new Error("Firebase could not start. Check js/firebase-config.js.");
+            await cloud.resetPassword(document.getElementById("email")?.value || "");
+            showError("Password reset email sent. Check your inbox.");
+          } catch (error) {
+            const cloud = window.GreenCampusFirebase;
+            showError(cloud ? cloud.errorText(error) : error.message);
+          }
+        })();
+      } else showError("Password reset is not enabled in the local workspace. Ask your campus workspace administrator to reset your account.");
     });
   }
 
   function init() {
+    if (window.GreenCampusFirebaseConfigured) {
+      const note = document.querySelector(".auth-note");
+      if (note) note.innerHTML = "<span>♧</span> Your account is managed by Firebase Authentication.";
+      const footer = document.querySelector(".auth-footer > span:last-child");
+      if (footer) footer.innerHTML = "<i></i> Firebase campus workspace";
+    }
     bindAuthForm();
     if (document.querySelector(".topbar-right")) loadSession();
   }
@@ -177,3 +201,4 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
+
